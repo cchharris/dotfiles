@@ -50,7 +50,17 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
-    home.packages = [ cosmicCapture ];
+    home.packages = with pkgs; [
+      cosmicCapture
+      # Theme browser for cosmic-themes.org, plus layout presets
+      cosmic-ext-tweaks
+      # Panel applets: place them under Panel → Configure applets
+      cosmic-ext-applet-minimon            # CPU/GPU/memory/network monitor
+      cosmic-ext-applet-caffeine           # stay-awake toggle
+      cosmic-ext-applet-privacy-indicator  # camera/mic/screen-share in use
+      cosmic-ext-applet-weather
+      cosmic-ext-applet-workspace-icons    # app icons on each workspace
+    ];
 
     # Hyprland starts these from its own config (hl.exec_cmd), so only COSMIC
     # gets XDG autostart entries; OnlyShowIn keeps Hyprland's XDG autostart

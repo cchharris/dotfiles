@@ -174,6 +174,10 @@ in {
       protonup-qt
       nonSteamLaunchers
       gamescope
+      # WoW addon manager (CurseForge, Wago, WoWInterface, GitHub). Point it at
+      # the Battle.net Proton prefix's "World of Warcraft" folder, under
+      # ~/.local/share/Steam/steamapps/compatdata/NonSteamLaunchers/pfx/drive_c
+      wowup-cf
     ];
   };
 }
