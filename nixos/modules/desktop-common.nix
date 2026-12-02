@@ -42,6 +42,13 @@ in {
       ];
     };
 
+    # Claude Desktop downloads its own Claude Code CLI into
+    # ~/.config/Claude/claude-code/<ver>/<hash>/claude, a generic-linux ELF
+    # (needs only glibc) that it hash-checks, so it can't be patched or swapped
+    # for the nixpkgs build. nix-ld supplies /lib64/ld-linux-x86-64.so.2 for it;
+    # without it Code sessions fail with exit 127 (stub-ld).
+    programs.nix-ld.enable = true;
+
     # UPower — required by AstalBattery (hyprpanel battery widget uses D-Bus)
     services.upower.enable = true;
 
