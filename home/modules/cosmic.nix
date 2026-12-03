@@ -79,6 +79,17 @@ in {
       "1password" = "1password --silent";
       trayscale = "trayscale --hide-window";
       expressvpn-client = "expressvpn-client";
+    } // {
+      # services.blueman autostarts its tray applet in every desktop. COSMIC
+      # has its own Bluetooth applet, so this same-named user entry (which
+      # shadows the system one) keeps blueman-applet out of COSMIC only.
+      "autostart/blueman.desktop".text = ''
+        [Desktop Entry]
+        Type=Application
+        Name=Blueman Applet
+        Exec=blueman-applet
+        NotShowIn=COSMIC;
+      '';
     };
 
     home.activation.cosmicConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
