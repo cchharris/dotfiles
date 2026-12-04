@@ -34,6 +34,10 @@ in {
           "server string" = "nas";
           security = "user";
           "map to guest" = "never";
+          # SMB3 with encryption: file contents (including the vault's) don't
+          # cross the LAN in the clear.
+          "server min protocol" = "SMB3_00";
+          "server smb encrypt" = "required";
         };
       } // cfg.shares;
     };

@@ -14,7 +14,7 @@ The NAS host (`nixos/hosts/nas.nix`) and several modules serve the Turing Pi Tal
 - `nixos/certs/homelab-ca.crt`: the public cert of the cluster's cert-manager CA. It has to be re-exported whenever the cluster is rebuilt from zero.
 - `nixos/modules/monitoring.nix`: exporter ports and the cluster-node IP allowlist, scraped by `homelab/cluster/monitoring-integrations/nas.yaml`.
 - `nixos/modules/lancache.nix`: the cache that Pi-hole's DNS overrides point at (`homelab/cluster/apps/pihole/*-values.yaml`).
-- `nixos/modules/nfs.nix`: `/tank/k8s`, reserved for cluster PVs. No provisioner uses it yet.
+- `nixos/modules/nfs.nix`: for `/tank/k8s` cluster PVs. Off on the NAS until a provisioner uses it.
 - `home/modules/k8s.nix`: talosctl/kubectl/flux/talhelper for administering the cluster.
 
 ## Apply changes
@@ -80,7 +80,7 @@ This is a multi-platform dotfiles repo using Nix (NixOS + nix-darwin + Home Mana
 `flake.nix` defines these outputs:
 - `nixosConfigurations.razer-blade` — Razer Blade laptop (Hyprland + NVIDIA Optimus)
 - `nixosConfigurations.hobbynix` — desktop PC (Hyprland + GTX 1080, xrdp, fail2ban)
-- `nixosConfigurations.nas`: headless NAS at 192.168.1.20 (ZFS, NFS/Samba, LanCache, ncps Nix cache, exporters + Scrutiny). Home-manager gives it shell and nvim only. It supports the homelab cluster (see "Homelab coupling")
+- `nixosConfigurations.nas`: headless NAS at 192.168.1.20 (ZFS, Samba, LanCache, ncps Nix cache, exporters + Scrutiny). Home-manager gives it shell and nvim only. It supports the homelab cluster (see "Homelab coupling")
 - `nixosConfigurations.mainrig`: a real machine (ASUS TUF X870-PLUS WIFI, Ryzen 9 9950X, RTX 5080, 64GB) that runs Windows today. NixOS is not installed yet, so this is a scaffold with placeholder UUIDs. Plan: Linux root on a new Samsung 9100 Pro 1TB, Windows stays on the Force MP510, both game drives become LUKS+btrfs (see `hardware/mainrig.nix`)
 - `nixosConfigurations.aibox`: **speculative, not a real machine.** A planned headless dual-GPU inference box (RTX 5080 + RX 7900 XTX). Nothing runs this config
 - `darwinConfigurations.mac` — macOS system config via nix-darwin
@@ -104,7 +104,7 @@ Each module defines a `cchharris.nixos.<name>.enable` option (mkEnableOption pat
 - `xrdp.nix` — RDP server (hobbynix only)
 - `fail2ban.nix` — intrusion prevention (hobbynix, nas)
 - `zfs.nix` — ZFS pool support: autoscrub, autotrim, encrypted datasets via passphrase-prompt (nas only)
-- `nfs.nix` — NFS server, exports configurable per-host (nas only)
+- `nfs.nix` — NFS server, exports configurable per-host (imported by nas, currently not enabled)
 - `samba.nix` — Samba file sharing, shares configurable per-host (nas only)
 - `smartd.nix` — S.M.A.R.T. drive health monitoring (nas only)
 - `zfs-vault.nix` — manually-unlocked encrypted ZFS dataset (nas only)

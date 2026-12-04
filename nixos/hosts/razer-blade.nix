@@ -12,6 +12,13 @@
   # and the panel has no DPCD AUX brightness (DPCD 0x702 = 0x85).
   boot.kernelParams = [ "acpi_backlight=nvidia_wmi_ec" ];
 
+  # A laptop joins untrusted networks: no password logins over SSH.
+  services.openssh.settings = {
+    PermitRootLogin = "no";
+    PasswordAuthentication = false;
+    KbdInteractiveAuthentication = false;
+  };
+
   # Enable all features for this machine
   cchharris.nixos = {
     # Use the NAS's Nix cache (nix-cache.nix on the nas host). Falls back to
