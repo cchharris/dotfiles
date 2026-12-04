@@ -68,7 +68,7 @@ in {
       # Formatters / linters
       stylua
       shellcheck
-      hadolint
+      # hadolint                    # Dockerfile linter: its Haskell dependency spdx fails to build in nixpkgs c555305 (2026-12-01). Restore after a later flake update.
       ktlint                        # Kotlin formatter
       yamllint
       prettier
