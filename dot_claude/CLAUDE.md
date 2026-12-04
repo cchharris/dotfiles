@@ -28,7 +28,7 @@ that hard-codes an address.
 | Cluster node IPs (`.31 .32 .34`) | `bootstrap/talos/talconfig.yaml` | `monitoring.nix` default `allowedFrom` |
 | NAS services behind ingress (`scrutiny.home`, `nas-bmc.home`) | `cluster/apps/nas-services/nas-services.yaml` | `nixos/hosts/nas.nix`, `monitoring.nix` |
 | LanCache game downloads | `cluster/apps/pihole/common-values.yaml`, `game-cache-values.yaml` (DNS overrides to `.20`) | `nixos/modules/lancache.nix` (on the NAS) |
-| NFS for cluster storage (`/tank/k8s`) | Not used yet: PVCs are still on `local-path`. An NFS provisioner is future work | `nixos/modules/nfs.nix`, `nixos/hosts/nas.nix` |
+| NFS for cluster storage (`/tank/k8s`) | Not used yet: PVCs are still on `local-path`. An NFS provisioner is future work | `nixos/modules/nfs.nix` (off on the NAS until a provisioner exists; export to node IPs only) |
 | Cluster admin tooling | `talosVersion` / `kubernetesVersion` in `talconfig.yaml` | `home/modules/k8s.nix` (enabled on razer-blade) |
 | Secrets | 1Password vault **Homelab**, read through ESO `ClusterSecretStore` and `bootstrap/talos/recover.sh` | Same vault: `nas.nix` deploy key (`op://Homelab/...`) |
 | Tailscale | Operator, subnet router, and service proxies in `cluster/tailscale*` | `nixos/modules/tailscale.nix`. The NAS has its own tailnet identity so it doesn't depend on the cluster |

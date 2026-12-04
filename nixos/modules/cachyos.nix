@@ -14,9 +14,9 @@ in {
     # scx_lavd (Latency-Aware Voluntary Deadline) is CachyOS's pick for desktop/gaming
     # responsiveness — it prioritizes latency-sensitive threads (input, audio, frame
     # submission) over raw throughput. Requires kernel >=6.12; asserted by the module.
-    services.scx = {
+    services.scx-loader = {
       enable = true;
-      scheduler = "scx_lavd";
+      config.default_sched = "scx_lavd";
     };
 
     # Auto-nice daemon: watches running processes and adjusts nice/ionice/sched class

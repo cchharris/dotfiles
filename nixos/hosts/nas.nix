@@ -151,13 +151,11 @@ in
       macAddress = "52:54:00:c1:00:35";
     };
 
-    nfs = {
-      enable = true;
-      exports = ''
-        /tank/k8s 192.168.1.0/24(rw,sync,no_subtree_check,no_root_squash)
-        /tank/vault 192.168.1.0/24(rw,sync,no_subtree_check,no_root_squash)
-      '';
-    };
+    # NFS is off: nothing mounts it (the cluster still uses local-path). When a
+    # provisioner needs /tank/k8s, export it to the cluster node addresses only,
+    # not the whole LAN (nas-ci runs CI jobs), and never export /tank/vault:
+    # NFS has no user login, so an unlocked vault would be open to any host
+    # allowed to mount it. Use the Samba share for the vault.
 
     samba = {
       enable = true;
@@ -203,6 +201,10 @@ in
     settings = {
       PermitRootLogin = "no";
       AllowUsers = [ "cchharris" ];
+      # Keys only (below). fail2ban ignores the LAN and tailnet, so a password
+      # prompt there could be guessed without limit.
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
     };
   };
 
