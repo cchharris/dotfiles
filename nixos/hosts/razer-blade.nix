@@ -19,6 +19,12 @@
     KbdInteractiveAuthentication = false;
   };
 
+  # One dedicated key per client machine, generated inside 1Password
+  # ("SSH - <host>", Personal vault) so each can be revoked on its own.
+  users.users.cchharris.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE3BMqXSKAqbTD6RkRxSf69hOvIde5aLuTSbncqlWBjj" # chris-home-desk
+  ];
+
   # Enable all features for this machine
   cchharris.nixos = {
     # Use the NAS's Nix cache (nix-cache.nix on the nas host). Falls back to
