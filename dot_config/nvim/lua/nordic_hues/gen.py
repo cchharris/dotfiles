@@ -81,7 +81,9 @@ LIGHT_NEUTRALS = {
 HEROES = {
     'red':    [(0.58, 0.100, 22), (0.68, 0.088, 18), (0.78, 0.068, 8), (0.76, 0.065, 352)],
     'orange': [(0.62, 0.100, 45), (0.72, 0.092, 52), (0.79, 0.085, 60), (0.75, 0.072, 35)],
-    'yellow': [(0.66, 0.095, 80), (0.77, 0.095, 88), (0.86, 0.090, 98), (0.80, 0.085, 118)],
+    # Yellow sits higher and more saturated than the rest: at Nord's chroma it
+    # reads as khaki. Neighbour leans amber, not lime, so it stays yellow.
+    'yellow': [(0.74, 0.125, 90), (0.83, 0.135, 97), (0.91, 0.115, 102), (0.80, 0.115, 78)],
     'green':  [(0.60, 0.082, 150), (0.70, 0.078, 145), (0.80, 0.072, 155), (0.78, 0.062, 178)],
     'blue':   [(0.58, 0.130, 262), (0.68, 0.115, 255), (0.78, 0.090, 240), (0.77, 0.075, 222)],
     'purple': [(0.58, 0.105, 298), (0.68, 0.092, 302), (0.78, 0.078, 315), (0.76, 0.072, 335)],
@@ -90,6 +92,14 @@ HERO_HUE = {k: v[1][2] for k, v in HEROES.items()}
 
 # The aurora slot the hero would collide with. Its syntax role is handed the
 # displaced nord frost blue, so the scheme still has one cool counterpoint.
+# Hot heroes take a cool keyword color, the hue opposite them, so the most
+# frequent token carries the temperature contrast (the inverse of Nord's cool
+# hero + warm orange keywords). 'frost' means Nord's own frost blue.
+# Cold heroes keep Nord's orange keywords.
+KEYWORD = {'red': (0.76, 0.075, 195),     # teal
+           'orange': 'frost',
+           'yellow': (0.72, 0.085, 275)}  # periwinkle
+
 COLLIDES = {'red': 'red', 'orange': 'orange', 'yellow': 'yellow',
             'green': 'green', 'blue': None, 'purple': 'magenta'}
 # Search / completion-match "pop": a hue opposite the hero.
@@ -133,10 +143,12 @@ def build(name, mode):
         p['gray5'] = oklch(0.55, 0.045, hue)
         # Accents: same hue, pulled down to ~0.45-0.58 L so they read on snow.
         # Yellow/green need a touch more lightness to not go muddy.
-        lift = 0.04 if name in ('yellow', 'green') else 0.0
-        p['blue0'] = oklch(0.47 + lift, hero[0][1] * 1.25, hero[0][2])
-        p['blue1'] = oklch(0.53 + lift, hero[1][1] * 1.30, hero[1][2])
-        p['blue2'] = oklch(0.56 + lift, hero[2][1] * 1.45, hero[2][2])
+        lift = {'yellow': 0.10, 'green': 0.04}.get(name, 0.0)
+        # Dark yellows past ~95 degrees turn olive; pull them toward gold.
+        dh = -12 if name == 'yellow' else 0
+        p['blue0'] = oklch(0.47 + lift, hero[0][1] * 1.25, hero[0][2] + dh)
+        p['blue1'] = oklch(0.53 + lift, hero[1][1] * 1.30, hero[1][2] + dh)
+        p['blue2'] = oklch(0.56 + lift, hero[2][1] * 1.45, hero[2][2] + dh)
         p['cyan'] = fam(0.56 + lift, hero[3][1] * 1.40, hero[3][2])
         for a in AURORA:
             p[a] = {k: darken_for_light(v) for k, v in NORD[a].items()}
@@ -147,6 +159,13 @@ def build(name, mode):
         p['ink'] = '#191D24'
 
     p['frost'] = frost
+    kw = KEYWORD.get(name)
+    if kw == 'frost':
+        p['keyword'] = dict(frost)
+    elif kw:
+        L, C, h = kw
+        k = {'base': oklch(L, C, h), 'bright': oklch(L + 0.04, C * 0.9, h), 'dim': oklch(L - 0.04, C * 1.05, h)}
+        p['keyword'] = k if mode == 'dark' else {n: darken_for_light(v) for n, v in k.items()}
     col = COLLIDES[name]
     p['collides'] = col
     pf, pk = POP[name]
