@@ -6,7 +6,7 @@
 -- (or being compromised) must not change what this config loads. Bump on purpose.
 return {
     'Itszuvalex/darkfiber',
-    commit = '8e06a6cf13a96868e40844b9f3aedfd1d02ce6a2',
+    commit = '3ff55464fb9d1ce77452789f36c599fb1c3ccf09',
     lazy = false,
     priority = 1000,
     dependencies = { 'nvim-lualine/lualine.nvim' },
