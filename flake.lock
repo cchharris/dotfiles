@@ -77,11 +77,11 @@
     "darkfiber": {
       "flake": false,
       "locked": {
-        "lastModified": 1796929995,
-        "narHash": "sha256-Q4QZzA5Tox7Ees5aG+KVi+JSbsQNd19jsE210X0/Z+k=",
+        "lastModified": 1796940825,
+        "narHash": "sha256-wV5iyKoGgeVfh9/YPiGaTySPIBn7VoWXvbVtKpUdCPc=",
         "owner": "Itszuvalex",
         "repo": "darkfiber",
-        "rev": "8e06a6cf13a96868e40844b9f3aedfd1d02ce6a2",
+        "rev": "3ff55464fb9d1ce77452789f36c599fb1c3ccf09",
         "type": "github"
       },
       "original": {
