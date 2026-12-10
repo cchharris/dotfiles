@@ -3,12 +3,19 @@
 
 let
   cfg = config.cchharris.home.terminal;
+  df = config.cchharris.home.darkfiber;
 in {
+  imports = [ ./darkfiber.nix ];
+
   options.cchharris.home.terminal = {
     enable = lib.mkEnableOption "terminal configuration (ghostty)";
   };
 
   config = lib.mkIf cfg.enable {
+    # Ghostty follows the OS light/dark setting between the two schemes.
+    xdg.configFile."ghostty/themes/${df.id}" = lib.mkIf df.enable { source = "${df.src}/extras/ghostty/${df.id}"; };
+    xdg.configFile."ghostty/themes/${df.lightId}" = lib.mkIf df.enable { source = "${df.src}/extras/ghostty/${df.lightId}"; };
+
     # Ghostty configuration
     xdg.configFile."ghostty/config".text = ''
       # Font settings
@@ -16,7 +23,7 @@ in {
       font-size = 12
 
       # Theme
-      theme = Catppuccin Mocha
+      theme = ${if df.enable then "light:${df.lightId},dark:${df.id}" else "Catppuccin Mocha"}
 
       # Window settings
       window-padding-x = 10

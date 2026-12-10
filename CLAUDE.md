@@ -127,7 +127,8 @@ Each module defines a `cchharris.home.<name>.enable` option:
 - `git.nix` — git config, delta pager
 - `hyprland.nix` — Hyprland user config (keybindings, NVIDIA env vars, wofi, screenshot tools)
 - `ashell.nix` / `wayle.nix` / `walker.nix` — status bar / shell (wayle replaces ashell + swaync + swayosd) / app launcher
-- `catppuccin.nix` — Catppuccin theming toggle
+- `catppuccin.nix` — Catppuccin theming toggle (with Darkfiber on, only GTK icons and cursors)
+- `darkfiber.nix` — Darkfiber theming (razer-blade, hobbynix, nas): ghostty, starship, zsh, fzf, bat, zellij, btop, hyprlock, walker, wayle, ashell. Theme files come from the `darkfiber` flake input (pinned in flake.lock; bump with `nix flake update darkfiber`). Modules read `config.cchharris.home.darkfiber.colors`, which also carries Catppuccin's color names
 - `k8s.nix` — talosctl, kubectl, flux, talhelper, helm, k9s + aliases for the homelab cluster (razer-blade; mainrig once NixOS is installed)
 - `npm-cli.nix` — npm-installed global CLIs not in nixpkgs
 - `gnome.nix` — GNOME dconf settings (used by `base.nix` / standalone HM only)
