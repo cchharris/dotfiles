@@ -8,17 +8,21 @@
 -- Every scheme follows 'background': `:set background=light` reloads it on
 -- Nord's Snow Storm grays with darker accents.
 --
--- When the hero hue lands on an aurora color (e.g. red hero vs. red macros),
--- the syntax groups using that aurora color take the displaced Nord frost blue
--- instead, so each scheme keeps one cool/warm counterpoint. Diagnostics and git
--- colors keep their meaning and are never remapped.
+-- Hot heroes (red, orange, yellow) give keywords and delimiters a cool color
+-- opposite the hero (teal, frost blue, periwinkle): the inverse of Nord's cool
+-- hero with warm orange keywords. Cold heroes keep Nord's orange keywords.
+--
+-- When the hero hue lands on an aurora color (red macros, yellow types, green
+-- strings, purple constants), that role moves out of the way: to the orange
+-- the keywords freed up in hot schemes, or to Nord's frost blue in cold ones.
+-- Diagnostics and git colors keep their meaning and are never remapped.
 --
 -- Palette data is generated: see palettes.lua.
 
 local M = {}
 
 -- Keys in palettes.lua that are not nordic palette slots.
-local EXTRA = { frost = true, collides = true, pop = true, darkblack = true, float_bg = true, ink = true }
+local EXTRA = { keyword = true, frost = true, collides = true, pop = true, darkblack = true, float_bg = true, ink = true }
 
 -- Highlight groups that count as "syntax" for the collision remap.
 local SYNTAX = {}
@@ -68,11 +72,21 @@ function M.load(hue)
             palette.comment         = palette.blue1
             palette.fg_sidebar      = palette.gray5
             palette.bg_visual       = U.blend(palette.yellow.dim, palette.bg, mode == 'light' and .35 or .25)
-            if P.collides then
-                local c = palette[P.collides]
-                remap[c.base:upper()]   = P.frost.base
-                remap[c.bright:upper()] = P.frost.bright
-                remap[c.dim:upper()]    = P.frost.dim
+            local function move(from, to)
+                remap[from.base:upper()]   = to.base
+                remap[from.bright:upper()] = to.bright
+                remap[from.dim:upper()]    = to.dim
+            end
+            -- Optional: keywords (and delimiters, which use orange.dim) take
+            -- their own color. That frees Nord's orange, so the colliding role
+            -- (red macros, yellow types) takes orange instead of frost blue.
+            if P.keyword then
+                if P.collides and P.collides ~= 'orange' then
+                    move(palette[P.collides], vim.deepcopy(palette.orange))
+                end
+                move(palette.orange, P.keyword)
+            elseif P.collides then
+                move(palette[P.collides], P.frost)
             end
         end,
 
