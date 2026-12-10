@@ -74,6 +74,22 @@
         "type": "github"
       }
     },
+    "darkfiber": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796929995,
+        "narHash": "sha256-Q4QZzA5Tox7Ees5aG+KVi+JSbsQNd19jsE210X0/Z+k=",
+        "owner": "Itszuvalex",
+        "repo": "darkfiber",
+        "rev": "8e06a6cf13a96868e40844b9f3aedfd1d02ce6a2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Itszuvalex",
+        "repo": "darkfiber",
+        "type": "github"
+      }
+    },
     "elephant": {
       "inputs": {
         "nixpkgs": "nixpkgs_2",
@@ -686,6 +702,7 @@
       "inputs": {
         "catppuccin": "catppuccin",
         "chaotic": "chaotic",
+        "darkfiber": "darkfiber",
         "elephant": "elephant",
         "home-manager": "home-manager_2",
         "hyprland": "hyprland",

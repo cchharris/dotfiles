@@ -37,6 +37,12 @@
       url = "github:catppuccin/nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Darkfiber theme files (home/modules/darkfiber.nix). Plain source, pinned in
+    # flake.lock: theme changes only land on `nix flake update darkfiber`.
+    darkfiber = {
+      url = "github:Itszuvalex/darkfiber";
+      flake = false;
+    };
   };
 
   outputs = { self, nixpkgs, home-manager, nix-darwin, ... }@inputs:

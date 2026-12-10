@@ -27,7 +27,8 @@
       onePasswordAgent = false;
       signing.enable = true;
     };
-    catppuccinTheme.enable = true;
+    catppuccinTheme.enable = true; # GTK icons and cursors only
+    darkfiber.enable = true;     # everything else, matching Neovim
   };
 
   programs.zsh.oh-my-zsh = {
