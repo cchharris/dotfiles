@@ -45,7 +45,8 @@
     };
     walker.enable = true;
     k8s.enable = true;
-    catppuccinTheme.enable = true;
+    catppuccinTheme.enable = true; # GTK icons and cursors only
+    darkfiber.enable = true;     # everything else, matching Neovim
   };
 
   # Discord

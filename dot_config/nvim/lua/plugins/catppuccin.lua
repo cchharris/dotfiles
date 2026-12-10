@@ -14,6 +14,6 @@ return {
                 notify = true,
             },
         })
-        -- vim.cmd.colorscheme('catppuccin') --auto-enable; nordic/south stay default otherwise
+        -- vim.cmd.colorscheme('catppuccin') --auto-enable; darkfiber stays default otherwise
     end
 }
