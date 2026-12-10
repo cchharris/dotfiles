@@ -2,8 +2,11 @@
 -- Plain `darkfiber` is the old nordic setup from lua/plugins/nordic.lua, built in.
 -- Variants: :colorscheme darkfiber-{red,orange,yellow,green,blue,purple}
 -- Light mode for any of them: :set background=light
+-- Pinned to a reviewed commit: plugin Lua runs at startup, so `main` moving
+-- (or being compromised) must not change what this config loads. Bump on purpose.
 return {
     'Itszuvalex/darkfiber',
+    commit = 'e5cb428c9992894af264135bbef1dbe69c4df054',
     lazy = false,
     priority = 1000,
     dependencies = { 'nvim-lualine/lualine.nvim' },
