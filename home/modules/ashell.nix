@@ -3,6 +3,13 @@
 
 let
   cfg = config.cchharris.home.ashell;
+  # Catppuccin Mocha, or Darkfiber under Catppuccin's names (darkfiber.nix).
+  c = if config.cchharris.home.darkfiber.enable then config.cchharris.home.darkfiber.colors else {
+    base = "#1e1e2e"; mantle = "#181825"; crust = "#11111b";
+    surface0 = "#313244"; surface1 = "#45475a"; surface2 = "#585b70";
+    text = "#cdd6f4"; subtext0 = "#a6adc8";
+    blue = "#89b4fa"; mauve = "#cba6f7"; green = "#a6e3a1"; red = "#f38ba8"; peach = "#fab387";
+  };
 
   # Exit 0 if connected (ashell uses exit code for CustomButton active state)
   expressvpnStatus = pkgs.writeShellScript "expressvpn-status" ''
@@ -40,6 +47,7 @@ let
     '
   '';
 in {
+  imports = [ ./darkfiber.nix ];
   options.cchharris.home.ashell = {
     enable = lib.mkEnableOption "ashell status bar";
   };
@@ -119,24 +127,24 @@ in {
 
         appearance = {
           style         = "Solid";
-          primary_color = "#89b4fa";   # Catppuccin Mocha blue
-          success_color = "#a6e3a1";   # green
-          text_color    = "#cdd6f4";   # text
-          workspace_colors = [ "#89b4fa" "#cba6f7" ];  # blue, mauve
+          primary_color = c.blue;
+          success_color = c.green;
+          text_color    = c.text;
+          workspace_colors = [ c.blue c.mauve ];
 
           danger_color = {
-            base = "#f38ba8";   # red
-            weak = "#fab387";   # peach
+            base = c.red;
+            weak = c.peach;
           };
 
           background_color = {
-            base   = "#1e1e2e";   # base
-            weak   = "#181825";   # mantle
-            strong = "#313244";   # surface0
+            base   = c.base;
+            weak   = c.mantle;
+            strong = c.surface0;
           };
 
           secondary_color = {
-            base = "#11111b";   # crust
+            base = c.crust;
           };
         };
       };

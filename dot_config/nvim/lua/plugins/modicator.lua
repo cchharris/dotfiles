@@ -1,7 +1,7 @@
 return {
     'mawkler/modicator.nvim',
     event = "VeryLazy",
-    dependencies = 'AlexvZyl/nordic.nvim',
+    dependencies = 'Itszuvalex/darkfiber',
     init = function()
         -- These are required for Modicator to work
         vim.o.cursorline = true

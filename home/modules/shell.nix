@@ -3,8 +3,11 @@
 
 let
   cfg = config.cchharris.home.shell;
+  df = config.cchharris.home.darkfiber;
   herdr-core = pkgs.callPackage ../../pkgs/herdr-core.nix {};
 in {
+  imports = [ ./darkfiber.nix ];
+
   options.cchharris.home.shell = {
     enable = lib.mkEnableOption "shell configuration (zsh + starship)";
 
@@ -85,6 +88,11 @@ in {
       settings = {
         format = "$hostname" + (builtins.fromTOML (builtins.readFile
           "${config.programs.starship.package}/share/starship/presets/catppuccin-powerline.toml")).format;
+        # Same preset layout on Darkfiber: its palette carries Catppuccin's color
+        # names, so only `palette` changes.
+        palette = lib.mkIf df.enable (lib.mkForce "darkfiber");
+        palettes.darkfiber = lib.mkIf df.enable (builtins.fromTOML (builtins.readFile
+          "${df.src}/extras/starship/${df.id}.toml")).palettes.darkfiber;
         hostname = {
           ssh_symbol = "󰣀 ";
           style = "bg:mauve fg:crust";
@@ -204,7 +212,8 @@ in {
     # auto-start on new terminals) yet; invoke manually with `zellij`.
     programs.zellij = {
       enable = true;
-      settings.theme = "catppuccin-mocha";
+      settings.theme = if df.enable then df.id else "catppuccin-mocha";
+      themes.${df.id} = lib.mkIf df.enable (builtins.readFile "${df.src}/extras/zellij/${df.id}.kdl");
       # zellij ships no built-in themes — colors from catppuccin/zellij upstream.
       themes.catppuccin-mocha = ''
         themes {
@@ -246,10 +255,14 @@ in {
       changeDirWidget.options = [ "--preview 'eza --tree --color=always {} | head -200'" ];
       fileWidget.options = [ "--preview 'bat -n --color=always {}'" ];
     };
-    catppuccin.fzf.enable = true;
+    catppuccin.fzf.enable = !df.enable; # Darkfiber's fzf colors come from its zsh file
 
     programs.bat.enable = true;
-    catppuccin.bat.enable = true; # was hardcoded to TwoDark; catppuccin.bat sets the theme itself
+    catppuccin.bat.enable = !df.enable; # was hardcoded to TwoDark; catppuccin.bat sets the theme itself
+    programs.bat.themes = lib.mkIf df.enable {
+      darkfiber = { src = df.src; file = "extras/bat/${df.id}.tmTheme"; };
+    };
+    programs.bat.config.theme = lib.mkIf df.enable "darkfiber";
 
     programs.zoxide = {
       enable = true;

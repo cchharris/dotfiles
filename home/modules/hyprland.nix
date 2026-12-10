@@ -3,6 +3,7 @@
 
 let
   cfg = config.cchharris.home.hyprland;
+  df = config.cchharris.home.darkfiber;
   hyprtaskingPath = "${inputs.hyprtasking.packages.${pkgs.stdenv.hostPlatform.system}.hyprtasking}/lib/libhyprtasking.so";
 
   # Step brightness down 5%, never below 5%: at 0 the razer-blade panel turns
@@ -17,6 +18,7 @@ let
   '';
 
 in {
+  imports = [ ./darkfiber.nix ];
   options.cchharris.home.hyprland = {
     enable = lib.mkEnableOption "Hyprland user configuration";
     nvidiaEnvVars = lib.mkEnableOption "NVIDIA Wayland env vars (LIBVA, GLX, NVD — needed on all NVIDIA setups)";
@@ -129,7 +131,7 @@ in {
             disable_splash_rendering = true;
             # Matches Catlogin's SDDM backgroundColor so the screen doesn't
             # jump color before wayle's wallpaper paints over it.
-            background_color = "0x2a2d3d";
+            background_color = if df.enable then "0x${lib.removePrefix "#" df.roles.bg}" else "0x2a2d3d";
           };
         } // lib.optionalAttrs cfg.nvidiaGbmBackend {
           # GTX 1080 (Pascal) has hardware cursor issues under Wayland/Hyprland
@@ -260,7 +262,17 @@ in {
 
     # Hyprlock configuration
     programs.hyprlock.enable = true;
-    catppuccin.hyprlock.enable = true;
+    catppuccin.hyprlock.enable = !df.enable;
+    # On Darkfiber, keep Catppuccin's lock-screen layout but feed it Darkfiber's
+    # colors: its variables file uses the same names as Catppuccin's flavors.
+    programs.hyprlock.settings.source = lib.mkIf df.enable [
+      "${df.src}/extras/hyprland/${df.id}.conf"
+      (pkgs.writeText "hyprlock-darkfiber-accent.conf" ''
+        $accent = $lavender
+        $accentAlpha = $lavenderAlpha
+      '')
+      "${config.catppuccin.sources.hyprlock}/hyprlock.conf"
+    ];
 
     # System monitor — shown_boxes gpu list sized to this host's GPU count
     # (Optimus laptops set gpuCount = 2 for iGPU + dGPU).
@@ -274,7 +286,7 @@ in {
         save_config_on_exit = false;
       };
     };
-    catppuccin.btop.enable = true;
+    catppuccin.btop.enable = !df.enable; # darkfiber.nix sets the btop theme
 
     # GTK dark theme
     gtk = {

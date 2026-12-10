@@ -37,7 +37,7 @@ require("lazy").setup({
     rtp = { reset = is_windows },
   },
   -- colorscheme that will be used when installing plugins.
-  install = { colorscheme = { "nordic" } },
+  install = { colorscheme = { "darkfiber", "nordic" } },
   -- automatically check for plugin updates
   checker = { enabled = true },
 })

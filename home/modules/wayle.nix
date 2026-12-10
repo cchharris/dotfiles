@@ -3,6 +3,13 @@
 
 let
   cfg = config.cchharris.home.wayle;
+  # Catppuccin Mocha, or Darkfiber under Catppuccin's names (darkfiber.nix).
+  c = if config.cchharris.home.darkfiber.enable then config.cchharris.home.darkfiber.colors else {
+    base = "#1e1e2e"; mantle = "#181825"; crust = "#11111b";
+    surface0 = "#313244"; surface1 = "#45475a"; surface2 = "#585b70";
+    text = "#cdd6f4"; subtext0 = "#a6adc8";
+    blue = "#89b4fa"; mauve = "#cba6f7"; green = "#a6e3a1"; red = "#f38ba8"; peach = "#fab387";
+  };
 
   checkNixpkgsUpdates = pkgs.writeShellScript "check-nixpkgs-updates" ''
     current=$(${pkgs.jq}/bin/jq -r '.nodes.nixpkgs.locked.rev' \
@@ -36,6 +43,7 @@ let
     esac
   '';
 in {
+  imports = [ ./darkfiber.nix ];
   options.cchharris.home.wayle = {
     enable = lib.mkEnableOption "wayle shell";
     brightness = lib.mkEnableOption "brightness module in the bar (hosts with a backlight)";
@@ -66,12 +74,12 @@ in {
       theme-provider = "wayle"
 
       [styling.palette]
-      bg = "#1e1e2e"
-      fg = "#cdd6f4"
-      primary = "#89b4fa"
-      success = "#a6e3a1"
-      warning = "#fab387"
-      error = "#f38ba8"
+      bg = "${c.base}"
+      fg = "${c.text}"
+      primary = "${c.blue}"
+      success = "${c.green}"
+      warning = "${c.peach}"
+      error = "${c.red}"
 
       [[modules.custom]]
       id = "launcher"
