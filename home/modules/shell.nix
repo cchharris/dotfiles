@@ -115,10 +115,6 @@ in {
       tldr         # Simplified man pages
       claude-code  # Claude AI assistant CLI
       pi-coding-agent # pi (pi.dev): minimal, extensible coding-agent CLI; config in ~/.pi/agent
-      # Google's Gemini CLI (`gemini`). Sign in with the Google account to use the
-      # Google AI Pro plan's limits; that login is only allowed in Google's own tools,
-      # which is why pi doesn't offer it. -bin: nixpkgs' source build lags far behind.
-      gemini-cli-bin
       (callPackage ../../pkgs/herdr.nix {}) # Terminal workspace manager for AI coding agents
       herdr-core   # herdr-core/hc: runs the Herdr app's terminals (also on remote machines it attaches)
     ] ++ lib.optionals (!pkgs.stdenv.hostPlatform.isDarwin) [
