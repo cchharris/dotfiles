@@ -121,7 +121,7 @@ Each module defines a `cchharris.nixos.<name>.enable` option (mkEnableOption pat
 ### Home Manager modules (`home/modules/`)
 
 Each module defines a `cchharris.home.<name>.enable` option:
-- `shell.nix` — zsh + starship prompt + CLI tools (eza, bat, fd, fzf, claude-code, pi, zoxide, direnv); 1Password SSH agent socket
+- `shell.nix` — zsh + starship prompt + CLI tools (eza, bat, fd, fzf, claude-code, pi, gemini-cli, zoxide, direnv); 1Password SSH agent socket
 - `editor.nix` — Neovim with Nix-managed LSP servers and formatters; deploys `dot_config/nvim` via `xdg.configFile`
 - `terminal.nix` — Ghostty config
 - `git.nix` — git config, delta pager
