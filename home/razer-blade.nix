@@ -13,6 +13,7 @@
     ./modules/k8s.nix
     ./modules/catppuccin.nix
     ./modules/cosmic.nix
+    ./modules/rex.nix
   ];
 
   home.username = "cchharris";
@@ -25,6 +26,7 @@
     editor.enable = true;
     terminal.enable = true;
     cosmic.enable = true;
+    rex.enable = true;
     git = {
       enable = true;
       nasIdentity = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAOfqp7e+ZAPS7GjuLF7el6JMYIHLD3eLYz+HYG+PQaF";

@@ -43,6 +43,11 @@
       url = "github:Itszuvalex/darkfiber";
       flake = false;
     };
+    # Rex terminal multiplexer (home/modules/rex.nix). Prebuilt release binary on
+    # the stable channel; flake.lock pins the exact release, `nix flake update rex`
+    # moves to the newest. Not following our nixpkgs: it only uses nixpkgs for
+    # patchelf/glibc around the binary, and its own pin is what upstream tests.
+    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
   };
 
   outputs = { self, nixpkgs, home-manager, nix-darwin, ... }@inputs:
