@@ -240,6 +240,7 @@
         ./nixos/modules/gaming.nix
         ./nixos/modules/cosmic.nix
         ./nixos/modules/tailscale.nix
+        inputs.catppuccin.nixosModules.catppuccin
         ./nixos/hosts/mainrig.nix
         home-manager.nixosModules.home-manager
         {
@@ -248,6 +249,7 @@
           home-manager.backupFileExtension = "backup";
           home-manager.users.cchharris = import ./home/mainrig.nix;
           home-manager.extraSpecialArgs = { inherit inputs; };
+          home-manager.sharedModules = [ inputs.catppuccin.homeModules.catppuccin ];
         }
       ];
     };
