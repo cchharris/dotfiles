@@ -13,7 +13,7 @@
       optimus.enable = false;  # single GPU desktop
     };
     gaming.enable = true;
-    hyprland.enable = true;
+    cosmic.enable = true;  # COSMIC only for now; Hyprland is off
     tailscale.enable = true;
   };
 

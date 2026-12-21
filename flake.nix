@@ -216,7 +216,7 @@
       ];
     };
 
-    # mainrig configuration (Hyprland) — main dev + gaming desktop
+    # mainrig configuration (COSMIC) — main dev + gaming desktop
     nixosConfigurations.mainrig = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
@@ -237,7 +237,7 @@
         ./nixos/modules/desktop-common.nix
         ./nixos/modules/nvidia.nix
         ./nixos/modules/gaming.nix
-        ./nixos/modules/hyprland.nix
+        ./nixos/modules/cosmic.nix
         ./nixos/modules/tailscale.nix
         ./nixos/hosts/mainrig.nix
         home-manager.nixosModules.home-manager
