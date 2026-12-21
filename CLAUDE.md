@@ -150,7 +150,9 @@ The `nonSteamLaunchers` derivation in `gaming.nix` is a multi-layer wrapper need
 5. The script is patched (`nonSteamLaunchersPatched`) so its Steam restart goes through `systemd-run --user`. Starting Steam inside steam-run's sandbox would kill it when NSL exits
 6. `xrandr` must be in the deps. The launcher-picker GUI shells out to it, and without it NSL reports "No launchers selected"
 
-When updating the NSL script hash, fetch the new sha256 with:
+The script is pinned to an upstream commit, because the `main` URL changes under the fixed hash. To update it, take the latest commit that touched the file and prefetch that URL:
 ```bash
-nix-prefetch-url https://raw.githubusercontent.com/moraroy/NonSteamLaunchers-On-Steam-Deck/main/NonSteamLaunchers.sh
+sha=$(curl -fsSL 'https://api.github.com/repos/moraroy/NonSteamLaunchers-On-Steam-Deck/commits?path=NonSteamLaunchers.sh&per_page=1' | jq -r '.[0].sha')
+nix store prefetch-file "https://raw.githubusercontent.com/moraroy/NonSteamLaunchers-On-Steam-Deck/$sha/NonSteamLaunchers.sh"
 ```
+Put both the commit in the URL and the hash in `gaming.nix`, then rebuild: the `--replace-fail` patch fails loudly if upstream changed the Steam restart line.

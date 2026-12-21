@@ -5,8 +5,8 @@ let
   cfg = config.cchharris.nixos.gaming;
 
   nonSteamLaunchersScript = pkgs.fetchurl {
-    url = "https://raw.githubusercontent.com/moraroy/NonSteamLaunchers-On-Steam-Deck/main/NonSteamLaunchers.sh";
-    hash = "sha256-2mI8VfRc3K918xMo0MK2QkqlHQcM/OxpCk1QhNaTx0g=";
+    url = "https://raw.githubusercontent.com/moraroy/NonSteamLaunchers-On-Steam-Deck/0a0748bf7812daa1a1442bfdf29887e90634a972/NonSteamLaunchers.sh";
+    hash = "sha256-92WKc25tPyyRlsfL/2UIzNNryG19TUEVke2+CmMcbYQ=";
   };
 
   # NSL restarts Steam with `nohup /usr/bin/steam &`, but that would start Steam
