@@ -14,8 +14,11 @@ in {
     cchharris.nixos.desktop-common.enable = true;
 
     # Registers the cosmic-session with whichever display manager is running.
-    # cosmic-greeter is not enabled: SDDM (from hyprland.nix) stays the greeter.
+    # Where hyprland.nix already runs SDDM, SDDM stays the greeter; on a
+    # COSMIC-only host (mainrig) cosmic-greeter takes over.
     services.desktopManager.cosmic.enable = true;
+    services.displayManager.cosmic-greeter.enable =
+      lib.mkDefault (!config.services.displayManager.sddm.enable);
 
     # Preselect COSMIC at the SDDM login screen (Hyprland stays in the list)
     services.displayManager.defaultSession = lib.mkDefault "cosmic";
@@ -25,6 +28,6 @@ in {
     hardware.system76.power-daemon.enable = lib.mkIf config.services.tlp.enable false;
 
     # Overlaps ananicy-cpp + scx_lavd from cachyos.nix (all three renice processes)
-    services.system76-scheduler.enable = lib.mkIf config.cchharris.nixos.cachyos.enable false;
+    services.system76-scheduler.enable = lib.mkIf (config.cchharris.nixos.cachyos.enable or false) false;
   };
 }

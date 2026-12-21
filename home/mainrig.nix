@@ -1,4 +1,4 @@
-# Home Manager configuration for mainrig (Hyprland)
+# Home Manager configuration for mainrig (COSMIC)
 { config, lib, pkgs, ... }:
 
 {
@@ -7,10 +7,10 @@
     ./modules/editor.nix
     ./modules/terminal.nix
     ./modules/git.nix
-    ./modules/hyprland.nix
-    ./modules/ashell.nix
-    ./modules/walker.nix
     ./modules/k8s.nix
+    ./modules/catppuccin.nix
+    ./modules/cosmic.nix
+    ./modules/darkfiber.nix
   ];
 
   home.username = "cchharris";
@@ -23,14 +23,10 @@
     editor.enable = true;
     terminal.enable = true;
     git.enable = true;
-    hyprland = {
-      enable = true;
-      nvidiaEnvVars = true;
-      nvidiaGbmBackend = true;  # single GPU, no Optimus
-    };
-    ashell.enable = true;
-    walker.enable = true;
+    cosmic.enable = true;
     k8s.enable = true;
+    catppuccinTheme.enable = true; # GTK icons and cursors only
+    darkfiber.enable = true;     # everything else, matching Neovim
   };
 
   # Discord
