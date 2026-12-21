@@ -33,6 +33,8 @@
 
   boot.initrd.availableKernelModules = [ "xhci_pci" "nvme" "usb_storage" "usbhid" "sd_mod" ];
   boot.initrd.kernelModules = [ ];
+  # Stage 1 is always systemd now (scripted initrd was removed from nixpkgs), which
+  # is what the tpm2-device=auto crypttab option below needs.
   boot.initrd.luks.devices = {
     root = { device = "/dev/disk/by-uuid/REPLACE-ME-ROOT-LUKS-UUID"; crypttabExtraOpts = [ "tpm2-device=auto" ]; };
     games-primary = { device = "/dev/disk/by-uuid/REPLACE-ME-GAMES-PRIMARY-LUKS-UUID"; crypttabExtraOpts = [ "tpm2-device=auto" ]; };

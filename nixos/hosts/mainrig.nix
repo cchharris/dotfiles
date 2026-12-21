@@ -15,6 +15,7 @@
     gaming.enable = true;
     cosmic.enable = true;  # COSMIC only for now; Hyprland is off
     tailscale.enable = true;
+    secureboot.enable = false;  # flip after first boot + sbctl create-keys (see nixos/modules/secureboot.nix)
   };
 
   # zram swap instead of a disk swap partition — comfortable given 64GB RAM

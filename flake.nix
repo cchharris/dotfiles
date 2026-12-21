@@ -43,6 +43,12 @@
       url = "github:Itszuvalex/darkfiber";
       flake = false;
     };
+    # Secure Boot for systemd-boot (nixos/modules/secureboot.nix). Pinned to a
+    # release tag: lanzaboote's main branch moves its options around.
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, home-manager, nix-darwin, ... }@inputs:
@@ -240,6 +246,8 @@
         ./nixos/modules/gaming.nix
         ./nixos/modules/cosmic.nix
         ./nixos/modules/tailscale.nix
+        inputs.lanzaboote.nixosModules.lanzaboote
+        ./nixos/modules/secureboot.nix
         inputs.catppuccin.nixosModules.catppuccin
         ./nixos/hosts/mainrig.nix
         home-manager.nixosModules.home-manager
