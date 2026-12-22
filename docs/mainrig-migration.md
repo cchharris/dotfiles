@@ -54,7 +54,10 @@ Progress (2026-12-21):
 - [x] Dock approved in bolt (policy auto), its USB devices work
 - [x] `/mnt/games-primary` belongs to cchharris, NAS Nix cache, CachyOS tweaks (stock kernel)
 - [x] Bluetooth (MediaTek MT7925, `13d3:3602`): on 6.18.66 the firmware load timed out on 3 of 4 boots ("Execution of wmt command timed out") and restarting the adapter did not help. Fixed by `linuxPackages_latest` (7.3.7): the timeout still happens, but the driver resets the chip and it comes up about 30 s after boot. Stay on 7.1 or newer
-- [ ] SSH: keys only, once a key from another machine is authorized here
+- [x] Discord 1.0.171 starts (overlay in `desktop-common.nix`; delete it after the next nixpkgs update)
+- [x] SSH: razer-blade and hobbynix keys authorized, no root login. mainrig's own key is "SSH - chris-home-desk"
+- [ ] SSH: test a key login, then `PasswordAuthentication = false`. Authorize mainrig's key on the NAS
+- [ ] RDP: `lamco-rdp.nix`, Tailscale only. First connection: pick the screen and "Always allow" in COSMIC's dialog
 - [ ] Merge `main` (conflicts in `flake.nix` and `flake.lock`)
 
 If the TPM stops unlocking (a firmware update or Secure Boot key change alters PCR 7), type the passphrase and re-enroll each volume: `sudo systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrs=7 /dev/disk/by-uuid/<luks-uuid>`.

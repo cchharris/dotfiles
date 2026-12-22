@@ -13,8 +13,7 @@ in {
     # Enable common desktop features
     cchharris.nixos.desktop-common.enable = true;
 
-    # Chromium/Electron apps use Wayland natively (hyprland.nix sets it too).
-    # Without it Discord exits right after launch on a COSMIC-only host.
+    # Chromium/Electron apps use Wayland natively (hyprland.nix sets it too)
     environment.sessionVariables.NIXOS_OZONE_WL = lib.mkDefault "1";
 
     # System-wide like hyprland.nix does it, so it finds the GPU driver

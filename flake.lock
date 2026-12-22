@@ -576,6 +576,23 @@
         "type": "github"
       }
     },
+    "lamco-rdp-server": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1577836800,
+        "narHash": "sha256-AnsgGTJRqwxN0DmyNfthkfBjMZlH+RquJddqBfFQxko=",
+        "type": "tarball",
+        "url": "https://github.com/lamco-admin/lamco-rdp-server/releases/download/v1.4.6/lamco-rdp-server-nix-1.4.6.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/lamco-admin/lamco-rdp-server/releases/download/v1.4.6/lamco-rdp-server-nix-1.4.6.tar.gz"
+      }
+    },
     "lanzaboote": {
       "inputs": {
         "crane": "crane",
@@ -784,6 +801,7 @@
         "home-manager": "home-manager_2",
         "hyprland": "hyprland",
         "hyprtasking": "hyprtasking",
+        "lamco-rdp-server": "lamco-rdp-server",
         "lanzaboote": "lanzaboote",
         "nix-darwin": "nix-darwin",
         "nixgl": "nixgl",
