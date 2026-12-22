@@ -1,11 +1,8 @@
 # Hardware configuration for mainrig
 #
 # Platform: ASUS TUF GAMING X870-PLUS WIFI (AM5, four M.2 slots) + Ryzen 9 9950X
-# + 64GB DDR5 + RTX 5080. This is the Windows PC today; NixOS is not installed yet.
-#
-# TEMPLATE — this is not machine-generated yet. Real UUIDs get filled in after
-# installation (run `nixos-generate-config` or read them off `blkid`/`lsblk -f`
-# post-partition) and replace the REPLACE-ME placeholders below. Layout:
+# + 64GB DDR5 + RTX 5080. Partitioned and installed by scripts/mainrig-install.sh
+# on 2026-12-21, which filled in the UUIDs below. Layout:
 #   - M.2_1 (Samsung 9100 Pro, 1TB, PCIe 5.0): own ESP + LUKS "root" (Linux).
 #       Linux gets the fastest drive because it is the most-used OS.
 #   - M.2_3 (Samsung 990 Pro, 3.73TB): LUKS "games-primary"
@@ -36,8 +33,8 @@
   # Stage 1 is always systemd now (scripted initrd was removed from nixpkgs), which
   # is what the tpm2-device=auto crypttab option below needs.
   boot.initrd.luks.devices = {
-    root = { device = "/dev/disk/by-uuid/REPLACE-ME-ROOT-LUKS-UUID"; crypttabExtraOpts = [ "tpm2-device=auto" ]; };
-    games-primary = { device = "/dev/disk/by-uuid/REPLACE-ME-GAMES-PRIMARY-LUKS-UUID"; crypttabExtraOpts = [ "tpm2-device=auto" ]; };
+    root = { device = "/dev/disk/by-uuid/41cb1054-d910-408d-b860-f36e0145eda1"; crypttabExtraOpts = [ "tpm2-device=auto" ]; };
+    games-primary = { device = "/dev/disk/by-uuid/d39881c1-1fad-4c30-a5bc-e3edfca237bc"; crypttabExtraOpts = [ "tpm2-device=auto" ]; };
   };
   boot.kernelModules = [ "kvm-amd" ];
   boot.extraModulePackages = [ ];
@@ -75,7 +72,7 @@
 
   # Linux's own ESP, on the 9100 Pro. Windows keeps its separate ESP on the MP510.
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/REPLACE-ME-ESP-UUID";
+    { device = "/dev/disk/by-uuid/8965-CC58";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
