@@ -84,6 +84,14 @@ in {
     # 1Password is the SSH agent. gnome-keyring (pulled in by COSMIC) would
     # otherwise start gcr's agent and point the session's SSH_AUTH_SOCK at it.
     services.gnome.gcr-ssh-agent.enable = false;
+    # COSMIC starts through a bash login shell, which doesn't read
+    # home-manager's variables. Without this it prints "Environment variable
+    # $SSH_AUTH_SOCK not set" on the black screen at login and logout.
+    environment.extraInit = ''
+      if [ -z "$SSH_AUTH_SOCK" ] && [ -d "$HOME/.1password" ]; then
+        export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"
+      fi
+    '';
 
     # KDE Connect (phone integration: notifications, clipboard sync, file transfer)
     programs.kdeconnect.enable = true;
