@@ -247,8 +247,10 @@
         ./nixos/modules/cosmic.nix
         ./nixos/modules/tailscale.nix
         inputs.lanzaboote.nixosModules.lanzaboote
+        ./nixos/modules/cachyos.nix
         ./nixos/modules/secureboot.nix
         inputs.catppuccin.nixosModules.catppuccin
+        ./nixos/modules/nix-cache-client.nix
         ./nixos/hosts/mainrig.nix
         home-manager.nixosModules.home-manager
         {

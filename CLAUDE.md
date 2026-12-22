@@ -29,6 +29,11 @@ sudo nixos-rebuild switch --flake ~/dotfiles#razer-blade
 sudo nixos-rebuild switch --flake ~/dotfiles#hobbynix
 ```
 
+**mainrig** (COSMIC desktop, run on that machine):
+```bash
+sudo nixos-rebuild switch --flake ~/dotfiles#mainrig
+```
+
 **nas** (run on that machine; the `hm` alias is `nixos-rebuild switch --flake ~/dotfiles#$(hostname)`):
 ```bash
 sudo nixos-rebuild switch --flake ~/dotfiles#nas
@@ -81,8 +86,8 @@ This is a multi-platform dotfiles repo using Nix (NixOS + nix-darwin + Home Mana
 - `nixosConfigurations.razer-blade` — Razer Blade laptop (Hyprland + NVIDIA Optimus)
 - `nixosConfigurations.hobbynix` — desktop PC (Hyprland + GTX 1080, xrdp, fail2ban)
 - `nixosConfigurations.nas`: headless NAS at 192.168.1.20 (ZFS, Samba, LanCache, ncps Nix cache, exporters + Scrutiny). Home-manager gives it shell and nvim only. It supports the homelab cluster (see "Homelab coupling")
-- `nixosConfigurations.mainrig`: a real machine (ASUS TUF X870-PLUS WIFI, Ryzen 9 9950X, RTX 5080, 64GB) that runs Windows today. NixOS is not installed yet, so this is a scaffold with placeholder UUIDs. Plan: Linux root on a new Samsung 9100 Pro 1TB, Windows stays on the Force MP510, the Samsung 990 Pro game drive becomes LUKS+btrfs (see `hardware/mainrig.nix`)
-  - Install and bring-up steps: `docs/mainrig-migration.md` (runbook) and `scripts/mainrig-install.sh` (partition + install)
+- `nixosConfigurations.mainrig` — main desktop (ASUS TUF X870-PLUS WIFI, Ryzen 9 9950X, RTX 5080, 64GB; COSMIC, lanzaboote Secure Boot). Dual boot: NixOS on the Samsung 9100 Pro 1TB, games on the Samsung 990 Pro 4TB (`/mnt/games-primary`), both LUKS+btrfs with TPM unlock. Windows 11 is on the Force MP510 with its own ESP: never touch it from Linux, boot it from the firmware menu (F8)
+  - Install notes, remaining bring-up steps, monitor and dock notes: `docs/mainrig-migration.md` (runbook) and `scripts/mainrig-install.sh` (partition + install)
 - `nixosConfigurations.aibox`: **speculative, not a real machine.** A planned headless dual-GPU inference box (RTX 5080 + RX 7900 XTX). Nothing runs this config
 - `darwinConfigurations.mac` — macOS system config via nix-darwin
 - `homeConfigurations.cchharris` — standalone Home Manager (non-NixOS Linux)
@@ -97,13 +102,14 @@ Each module defines a `cchharris.nixos.<name>.enable` option (mkEnableOption pat
 - `gaming.nix` — Steam + Proton; includes the `nonSteamLaunchers` custom derivation (see below)
 - `hyprland.nix` — Hyprland WM, SDDM login (Catlogin theme, fetched pinned from GitHub), xdg-portal, hyprlock PAM
 - `gnome.nix` — GNOME (kept for reference; not used by any active host)
-- `cosmic.nix` — COSMIC desktop as a second session next to Hyprland, and the SDDM default (razer-blade); turns off system76-power (conflicts with TLP) and system76-scheduler (conflicts with ananicy + scx)
+- `cosmic.nix` — COSMIC desktop as a second session next to Hyprland, and the SDDM default (razer-blade), or the only session (mainrig); turns off system76-power (conflicts with TLP) and system76-scheduler (conflicts with ananicy + scx)
 - `desktop-common.nix` — PipeWire, printing, Firefox, Edge, blueman, KDE Connect, 1Password
 - `razer.nix` — Razer-specific hardware config (openrazer, polychromatic)
 - `howdy.nix` — facial recognition (IR camera); configurable PAM services, certainty threshold, video device
 - `tailscale.nix` — Tailscale VPN (all NixOS hosts)
 - `xrdp.nix` — RDP server (hobbynix only)
 - `fail2ban.nix` — intrusion prevention (hobbynix, nas)
+- `secureboot.nix` — Secure Boot through lanzaboote (mainrig)
 - `zfs.nix` — ZFS pool support: autoscrub, autotrim, encrypted datasets via passphrase-prompt (nas only)
 - `nfs.nix` — NFS server, exports configurable per-host (imported by nas, currently not enabled)
 - `samba.nix` — Samba file sharing, shares configurable per-host (nas only)
@@ -111,7 +117,7 @@ Each module defines a `cchharris.nixos.<name>.enable` option (mkEnableOption pat
 - `zfs-vault.nix` — manually-unlocked encrypted ZFS dataset (nas only)
 - `lancache.nix` — game download cache (nas); Pi-hole in the homelab cluster points game CDNs at it
 - `monitoring.nix` — Prometheus exporters + Scrutiny (nas); scraped by the homelab cluster
-- `nix-cache.nix` / `nix-cache-client.nix` — ncps LAN Nix cache on the nas (port 8501) / use it as a substituter (razer-blade, hobbynix)
+- `nix-cache.nix` / `nix-cache-client.nix` — ncps LAN Nix cache on the nas (port 8501) / use it as a substituter (razer-blade, hobbynix, mainrig)
 - `cachyos.nix` / `cachyos-kernel.nix` — CachyOS-derived tweaks / the linux-cachyos kernel
 - `amdgpu.nix` — AMD GPU with ROCm (only aibox uses it, which is speculative)
 
@@ -129,13 +135,13 @@ Each module defines a `cchharris.home.<name>.enable` option:
 - `hyprland.nix` — Hyprland user config (keybindings, NVIDIA env vars, wofi, screenshot tools)
 - `ashell.nix` / `wayle.nix` / `walker.nix` — status bar / shell (wayle replaces ashell + swaync + swayosd) / app launcher
 - `catppuccin.nix` — Catppuccin theming toggle (with Darkfiber on, only GTK icons and cursors)
-- `darkfiber.nix` — Darkfiber theming (razer-blade, hobbynix, nas): ghostty, starship, zsh, fzf, bat, zellij, btop, hyprlock, walker, wayle, ashell. Theme files come from the `darkfiber` flake input (pinned in flake.lock; bump with `nix flake update darkfiber`). Modules read `config.cchharris.home.darkfiber.colors`, which also carries Catppuccin's color names
-- `k8s.nix` — talosctl, kubectl, flux, talhelper, helm, k9s + aliases for the homelab cluster (razer-blade; mainrig once NixOS is installed)
+- `darkfiber.nix` — Darkfiber theming (razer-blade, hobbynix, nas, mainrig): ghostty, starship, zsh, fzf, bat, zellij, btop, hyprlock, walker, wayle, ashell. Theme files come from the `darkfiber` flake input (pinned in flake.lock; bump with `nix flake update darkfiber`). Modules read `config.cchharris.home.darkfiber.colors`, which also carries Catppuccin's color names
+- `k8s.nix` — talosctl, kubectl, flux, talhelper, helm, k9s + aliases for the homelab cluster (razer-blade, mainrig)
 - `npm-cli.nix` — npm-installed global CLIs not in nixpkgs
 - `gnome.nix` — GNOME dconf settings (used by `base.nix` / standalone HM only)
 - `cosmic.nix` — COSMIC user settings: copies `home/cosmic/config` into `~/.config/cosmic` (writable copies, only keys changed in the repo); `cosmic-capture` copies non-default live settings back into the repo
 
-Host home configs: `home/razer-blade.nix`, `home/hobbynix.nix` (Hyprland), `home/mainrig.nix` (real machine, NixOS not installed yet), `home/nas.nix` (headless), `home/base.nix` (standalone, GNOME settings), `home/base-darwin.nix` (personal macOS), `home/work-mac.nix`, `home/work-linux.nix`.
+Host home configs: `home/razer-blade.nix`, `home/hobbynix.nix` (Hyprland), `home/mainrig.nix` (COSMIC), `home/nas.nix` (headless), `home/base.nix` (standalone, GNOME settings), `home/base-darwin.nix` (personal macOS), `home/work-mac.nix`, `home/work-linux.nix`.
 
 ### Neovim config (`dot_config/nvim/`)
 

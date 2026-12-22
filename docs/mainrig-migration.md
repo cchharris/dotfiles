@@ -52,6 +52,9 @@ Progress (2026-12-21):
 - [x] `root` and `games-primary` each have the passphrase, a recovery key (1Password, tested) and TPM2 unlock on PCR 7
 - [x] Reboot test: both volumes unlocked by TPM within about 4 s of boot and mounted, Secure Boot still on
 - [x] Dock approved in bolt (policy auto), its USB devices work
+- [x] `/mnt/games-primary` belongs to cchharris, NAS Nix cache, CachyOS tweaks (stock kernel)
+- [ ] SSH: keys only, once a key from another machine is authorized here
+- [ ] Merge `main` (conflicts in `flake.nix` and `flake.lock`)
 
 If the TPM stops unlocking (a firmware update or Secure Boot key change alters PCR 7), type the passphrase and re-enroll each volume: `sudo systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrs=7 /dev/disk/by-uuid/<luks-uuid>`.
 
