@@ -81,7 +81,7 @@ This is a multi-platform dotfiles repo using Nix (NixOS + nix-darwin + Home Mana
 - `nixosConfigurations.razer-blade` — Razer Blade laptop (Hyprland + NVIDIA Optimus)
 - `nixosConfigurations.hobbynix` — desktop PC (Hyprland + GTX 1080, xrdp, fail2ban)
 - `nixosConfigurations.nas`: headless NAS at 192.168.1.20 (ZFS, Samba, LanCache, ncps Nix cache, exporters + Scrutiny). Home-manager gives it shell and nvim only. It supports the homelab cluster (see "Homelab coupling")
-- `nixosConfigurations.mainrig`: a real machine (ASUS TUF X870-PLUS WIFI, Ryzen 9 9950X, RTX 5080, 64GB) that runs Windows today. NixOS is not installed yet, so this is a scaffold with placeholder UUIDs. Plan: Linux root on a new Samsung 9100 Pro 1TB, Windows stays on the Force MP510, both game drives become LUKS+btrfs (see `hardware/mainrig.nix`)
+- `nixosConfigurations.mainrig`: a real machine (ASUS TUF X870-PLUS WIFI, Ryzen 9 9950X, RTX 5080, 64GB) that runs Windows today. NixOS is not installed yet, so this is a scaffold with placeholder UUIDs. Plan: Linux root on a new Samsung 9100 Pro 1TB, Windows stays on the Force MP510, the Samsung 990 Pro game drive becomes LUKS+btrfs (see `hardware/mainrig.nix`)
   - Install and bring-up steps: `docs/mainrig-migration.md` (runbook) and `scripts/mainrig-install.sh` (partition + install)
 - `nixosConfigurations.aibox`: **speculative, not a real machine.** A planned headless dual-GPU inference box (RTX 5080 + RX 7900 XTX). Nothing runs this config
 - `darwinConfigurations.mac` — macOS system config via nix-darwin
