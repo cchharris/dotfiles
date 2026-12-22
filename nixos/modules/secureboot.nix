@@ -8,8 +8,10 @@
 #   1. Install NixOS with secureboot.enable = false, boot it.
 #   2. sudo sbctl create-keys                      (writes /var/lib/sbctl)
 #   3. Set cchharris.nixos.secureboot.enable = true, rebuild.
-#   4. sudo sbctl verify                           (everything but the old
-#                                                   systemd-boot .efi files signed)
+#   4. sudo sbctl verify                           (EFI/BOOT, EFI/systemd and EFI/Linux
+#                                                   signed; EFI/nixos/kernel-*.efi is
+#                                                   never signed, the signed stub
+#                                                   checks it by hash)
 #   5. Firmware: put Secure Boot into setup mode (clear/reset keys).
 #   6. sudo sbctl enroll-keys --microsoft          (keep Microsoft's keys: Windows
 #                                                   and the GPU option ROM need them)
