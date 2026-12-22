@@ -8,6 +8,7 @@ Moved from Windows to a NixOS + Windows 11 dual boot on 2026-12-21/22. ASUS TUF 
 - [ ] RDP (`lamco-rdp.nix`, Tailscale only): first connection, pick the screen and "Always allow" in COSMIC's dialog
 - [ ] Restore .gnupg, .kube and .talos from the NAS backup, fix permissions; then `talosctl --context homelab version`, `kubectl get nodes`
 - [ ] Restore anything else wanted from the backup (list below)
+- [ ] razer-blade has `~/mainrig-990pro-backup-2026-12-21` (copied off the 990 PRO before the wipe): move it to the NAS, don't delete it
 - [ ] Merge `feat/nvim-darkfiber` and `main` (conflicts in `CLAUDE.md`, `flake.nix`, `flake.lock`), then update nixpkgs. After that, delete the Discord 1.0.171 overlay in `desktop-common.nix`
 - [ ] Windows: check Vanguard with Secure Boot on, then BitLocker on, key to 1Password
 - [ ] Remove the dead boot entry from before lanzaboote (`/boot/loader/entries/nixos-82a1bb8d*.conf`): its kernel is gone
