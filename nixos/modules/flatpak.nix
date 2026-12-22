@@ -8,6 +8,13 @@ let
 in {
   options.cchharris.nixos.flatpak = {
     enable = lib.mkEnableOption "Flatpak with Flathub (and COSMIC Store on COSMIC hosts)";
+
+    apps = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [ ];
+      example = [ "com.github.tchx84.Flatseal" ];
+      description = "Flathub apps to install if missing. Removing one here doesn't uninstall it.";
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -24,6 +31,23 @@ in {
         RemainAfterExit = true;
         Restart = "on-failure";
         RestartSec = 30;
+      };
+    };
+
+    systemd.services.flathub-apps = lib.mkIf (cfg.apps != [ ]) {
+      description = "Install the Flathub apps listed in the config";
+      wantedBy = [ "multi-user.target" ];
+      requires = [ "flathub-remote.service" ];
+      after = [ "flathub-remote.service" ];
+      path = [ pkgs.flatpak ];
+      script = lib.concatMapStrings (app: ''
+        flatpak info --system ${app} >/dev/null 2>&1 || flatpak install --system --noninteractive flathub ${app}
+      '') cfg.apps;
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+        Restart = "on-failure";
+        RestartSec = 60;
       };
     };
   };
