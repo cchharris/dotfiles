@@ -25,6 +25,11 @@
     secureboot.enable = true;  # lanzaboote; keys in /var/lib/sbctl (see nixos/modules/secureboot.nix)
   };
 
+  # Newest kernel instead of the default LTS one: the MT7925 Bluetooth chip often
+  # times out while loading its firmware ("Execution of wmt command timed out"),
+  # and 6.18 lacks the driver fix that resets it and retries.
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+
   # zram swap instead of a disk swap partition — comfortable given 64GB RAM
   zramSwap = {
     enable = true;
