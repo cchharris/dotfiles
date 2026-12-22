@@ -7,6 +7,12 @@
 
   # Enable features for this machine
   cchharris.nixos = {
+    # Use the NAS's Nix cache (nix-cache.nix on the nas host). Falls back to
+    # cache.nixos.org if it is unreachable.
+    nixCacheClient = {
+      enable = true;
+      publicKey = "nas.home:eM8MwxmFJwDMTB47j/5R7XAf8Vgg+HceUvVFlxNqWWs=";
+    };
     nvidia = {
       enable = true;
       openDrivers = true;  # required for RTX 50-series (Blackwell) — closed driver doesn't support it
@@ -15,6 +21,7 @@
     gaming.enable = true;
     cosmic.enable = true;  # COSMIC only for now; Hyprland is off
     tailscale.enable = true;
+    cachyos.enable = true;  # tweaks only, on the stock kernel (cachyosKernel is razer-blade's)
     secureboot.enable = true;  # lanzaboote; keys in /var/lib/sbctl (see nixos/modules/secureboot.nix)
   };
 
@@ -23,6 +30,10 @@
     enable = true;
     memoryPercent = 50;
   };
+
+  # The game drive's root is created owned by root: give it to the user so Steam
+  # can make its library there.
+  systemd.tmpfiles.rules = [ "d /mnt/games-primary 0755 cchharris users -" ];
 
   # Thunderbolt/USB4 device authorization. The Razer Thunderbolt 5 Dock's USB devices
   # stay off until it is approved once: sudo boltctl enroll --policy auto <uuid>
