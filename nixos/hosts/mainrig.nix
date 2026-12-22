@@ -25,6 +25,7 @@
     cachyos.enable = true;  # tweaks only, on the stock kernel (cachyosKernel is razer-blade's)
     lamcoRdp.enable = true;  # RDP over Tailscale; licensed for one host only
     openrgb.enable = true;  # case, fan, RAM and Razer lighting
+    fanControl.enable = true;  # CoolerControl: radiator fans sat at 25% PWM without it
     flatpak.enable = true;  # and COSMIC Store
     sshAccess = {
       enable = true;

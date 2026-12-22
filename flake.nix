@@ -135,6 +135,7 @@
         ./nixos/modules/flatpak.nix
         ./nixos/modules/ssh-access.nix
         ./nixos/modules/openrgb.nix
+        ./nixos/modules/fan-control.nix
         ./nixos/modules/nix-cache-client.nix
         ./nixos/hosts/razer-blade.nix
         home-manager.nixosModules.home-manager
@@ -180,6 +181,7 @@
         ./nixos/modules/flatpak.nix
         ./nixos/modules/ssh-access.nix
         ./nixos/modules/openrgb.nix
+        ./nixos/modules/fan-control.nix
         ./nixos/modules/nix-cache-client.nix
         ./nixos/hosts/hobbynix.nix
         home-manager.nixosModules.home-manager
@@ -272,6 +274,7 @@
         ./nixos/modules/flatpak.nix
         ./nixos/modules/ssh-access.nix
         ./nixos/modules/openrgb.nix
+        ./nixos/modules/fan-control.nix
         ./nixos/modules/nix-cache-client.nix
         ./nixos/hosts/mainrig.nix
         home-manager.nixosModules.home-manager
