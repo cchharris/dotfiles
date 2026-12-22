@@ -49,6 +49,12 @@
       url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # RDP server for Wayland desktops (nixos/modules/lamco-rdp.nix). Each release
+    # publishes its own flake tarball: change the version in both places.
+    lamco-rdp-server = {
+      url = "https://github.com/lamco-admin/lamco-rdp-server/releases/download/v1.4.6/lamco-rdp-server-nix-1.4.6.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, home-manager, nix-darwin, ... }@inputs:
@@ -249,6 +255,8 @@
         inputs.lanzaboote.nixosModules.lanzaboote
         ./nixos/modules/cachyos.nix
         ./nixos/modules/secureboot.nix
+        inputs.lamco-rdp-server.nixosModules.default
+        ./nixos/modules/lamco-rdp.nix
         inputs.catppuccin.nixosModules.catppuccin
         ./nixos/modules/nix-cache-client.nix
         ./nixos/hosts/mainrig.nix

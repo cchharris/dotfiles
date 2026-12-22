@@ -22,6 +22,7 @@
     cosmic.enable = true;  # COSMIC only for now; Hyprland is off
     tailscale.enable = true;
     cachyos.enable = true;  # tweaks only, on the stock kernel (cachyosKernel is razer-blade's)
+    lamcoRdp.enable = true;  # RDP over Tailscale; licensed for one host only
     secureboot.enable = true;  # lanzaboote; keys in /var/lib/sbctl (see nixos/modules/secureboot.nix)
   };
 
@@ -57,6 +58,17 @@
       RestartSec = 30;
     };
   };
+
+  # SSH in from the other machines, one dedicated 1Password key per client (see
+  # nas.nix). TODO: PasswordAuthentication = false once a key login has worked.
+  services.openssh.settings = {
+    PermitRootLogin = "no";
+    AllowUsers = [ "cchharris" ];
+  };
+  users.users.cchharris.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAOfqp7e+ZAPS7GjuLF7el6JMYIHLD3eLYz+HYG+PQaF" # razer-blade
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBf0rftj3rBkAvJSi9KYpb2k2VViVhE5D1e/XtD/BhS6" # hobbynix
+  ];
 
   # Thunderbolt/USB4 device authorization. The Razer Thunderbolt 5 Dock's USB devices
   # stay off until it is approved once: sudo boltctl enroll --policy auto <uuid>
