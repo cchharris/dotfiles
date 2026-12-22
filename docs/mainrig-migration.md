@@ -53,7 +53,7 @@ Progress (2026-12-21):
 - [x] Reboot test: both volumes unlocked by TPM within about 4 s of boot and mounted, Secure Boot still on
 - [x] Dock approved in bolt (policy auto), its USB devices work
 - [x] `/mnt/games-primary` belongs to cchharris, NAS Nix cache, CachyOS tweaks (stock kernel)
-- [ ] Bluetooth (MediaTek MT7925, `13d3:3602`): on 6.18.66 the firmware load timed out on 3 of 4 boots ("Execution of wmt command timed out") and restarting the adapter did not help. Moved to `linuxPackages_latest` (7.3.7), whose driver resets the chip when that fails. To check: adapter up after a cold boot, `bluetoothctl list`
+- [x] Bluetooth (MediaTek MT7925, `13d3:3602`): on 6.18.66 the firmware load timed out on 3 of 4 boots ("Execution of wmt command timed out") and restarting the adapter did not help. Fixed by `linuxPackages_latest` (7.3.7): the timeout still happens, but the driver resets the chip and it comes up about 30 s after boot. Stay on 7.1 or newer
 - [ ] SSH: keys only, once a key from another machine is authorized here
 - [ ] Merge `main` (conflicts in `flake.nix` and `flake.lock`)
 
@@ -66,6 +66,7 @@ If the TPM stops unlocking (a firmware update or Secure Boot key change alters P
 - The Dell goes dark at times, in Windows too, but never with the MacBook on the same dock. At a drop on 2026-12-21 the kernel saw no hotplug and logged no error.
 - ASM4242 firmware updated from Windows on 2026-12-21 (`200011.240722` -> `200111.250708`, ASUS PD-GX tool first, then ASM4242). Not known yet whether it stops the drops. On both boots after it the dock link had 2 DP lanes instead of 4 and the Dell was stuck at 2048x1080 24 Hz; on the second the USB4 link was also 20 Gb/s instead of 40.
 - Power cycling the dock (USB-C and power unplugged) brought back 40 Gb/s, 4 lanes and 1440p60 on 2026-12-21.
+- If the Dell is at 2048x1080 with the dock at full speed (`rx_speed` 20.0 Gb/s per lane in `/sys/bus/thunderbolt/devices/0-1/`), COSMIC has remembered the wrong mode: `cosmic-randr mode DP-6 2560 1440 --refresh 59.951` (the connector is sometimes `DP-7`).
 - Fallback: a direct cable from the 5080 to the Dell's other input.
 
 1. Secure Boot (see the `nixos/modules/secureboot.nix` header): `sudo sbctl create-keys` -> set `cchharris.nixos.secureboot.enable = true` in `nixos/hosts/mainrig.nix` -> `sudo nixos-rebuild switch --flake ~/dotfiles#mainrig` -> `sudo sbctl verify` -> firmware Setup Mode -> `sudo sbctl enroll-keys --microsoft` -> enable Secure Boot -> `bootctl status`.
@@ -74,7 +75,7 @@ If the TPM stops unlocking (a firmware update or Secure Boot key change alters P
    (Alternative for the game drive: keyfile on the encrypted root + `nofail`, which needs a change to `hardware/mainrig.nix`.)
 3. Recovery key on both LUKS volumes (`sudo systemd-cryptenroll --recovery-key /dev/disk/by-uuid/<luks-uuid>`), store them in 1Password.
 4. Windows: check Vanguard with Secure Boot on, then BitLocker on, key to 1Password.
-5. `sudo tailscale up`. Restore .ssh/.gnupg/.kube/.talos from the NAS (cifs-utils), fix permissions; `talosctl --context homelab version`, `kubectl get nodes`. New SSH key -> authorize on razer-blade in dotfiles.
+5. (Tailscale is up.) Restore .ssh/.gnupg/.kube/.talos from the NAS (cifs-utils), fix permissions; `talosctl --context homelab version`, `kubectl get nodes`. New SSH key -> authorize on razer-blade in dotfiles.
 6. Steam: add the `/mnt/games-primary` library; redownload.
 7. Restore wanted data from the NAS backup.
 
