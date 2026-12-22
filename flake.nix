@@ -127,6 +127,9 @@
         ./nixos/modules/cachyos-kernel.nix
         inputs.chaotic.nixosModules.default
         inputs.catppuccin.nixosModules.catppuccin
+        ./nixos/modules/flatpak.nix
+        ./nixos/modules/ssh-access.nix
+        ./nixos/modules/openrgb.nix
         ./nixos/modules/nix-cache-client.nix
         ./nixos/hosts/razer-blade.nix
         home-manager.nixosModules.home-manager
@@ -169,6 +172,9 @@
         ./nixos/modules/fail2ban.nix
         ./nixos/modules/cachyos.nix
         inputs.catppuccin.nixosModules.catppuccin
+        ./nixos/modules/flatpak.nix
+        ./nixos/modules/ssh-access.nix
+        ./nixos/modules/openrgb.nix
         ./nixos/modules/nix-cache-client.nix
         ./nixos/hosts/hobbynix.nix
         home-manager.nixosModules.home-manager
@@ -255,10 +261,12 @@
         inputs.lanzaboote.nixosModules.lanzaboote
         ./nixos/modules/cachyos.nix
         ./nixos/modules/secureboot.nix
-        ./nixos/modules/openrgb.nix
         inputs.lamco-rdp-server.nixosModules.default
         ./nixos/modules/lamco-rdp.nix
         inputs.catppuccin.nixosModules.catppuccin
+        ./nixos/modules/flatpak.nix
+        ./nixos/modules/ssh-access.nix
+        ./nixos/modules/openrgb.nix
         ./nixos/modules/nix-cache-client.nix
         ./nixos/hosts/mainrig.nix
         home-manager.nixosModules.home-manager

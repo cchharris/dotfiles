@@ -100,6 +100,12 @@ in {
   options.cchharris.nixos.gaming = {
     enable = lib.mkEnableOption "gaming support (Steam, Proton)";
     forceNvidia = lib.mkEnableOption "running Steam and its games on the NVIDIA card on a desktop whose CPU has an iGPU in use too";
+    libraryDirs = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [ ];
+      example = [ "/mnt/games" ];
+      description = "Mount points of game drives to hand to the user: a new drive's root belongs to root, and Steam can't make its library there.";
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -110,7 +116,7 @@ in {
       "L+ /bin/bash - - - - ${pkgs.bash}/bin/bash"
       # NSLGameScanner.service hardcodes /usr/bin/python3 which doesn't exist on NixOS
       "L+ /usr/bin/python3 - - - - ${nsl-python}/bin/python3"
-    ];
+    ] ++ map (dir: "d ${dir} 0755 cchharris users -") cfg.libraryDirs;
 
     # bwrap 0.11.x refuses to run when it inherits ambient capabilities from
     # Hyprland's CAP_SYS_NICE security wrapper. Override only the steam FHS

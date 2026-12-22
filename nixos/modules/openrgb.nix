@@ -3,7 +3,7 @@
 #
 # A root server owns the devices and the `openrgb` GUI connects to it on
 # localhost. RAM lighting goes over the SMBus, which the NixOS module sets up
-# (i2c-dev + i2c-piix4 on AMD). Port 6742 stays closed in the firewall.
+# (i2c-dev plus the AMD or Intel driver, from the CPU type). Port 6742 stays closed in the firewall.
 { config, lib, ... }:
 
 let
@@ -14,9 +14,6 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
-    services.hardware.openrgb = {
-      enable = true;
-      motherboard = "amd";
-    };
+    services.hardware.openrgb.enable = true;
   };
 }
