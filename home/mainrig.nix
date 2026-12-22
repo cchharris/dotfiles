@@ -1,6 +1,24 @@
 # Home Manager configuration for mainrig (COSMIC)
 { config, lib, pkgs, ... }:
 
+let
+  asus = {
+    make = "ASUSTek COMPUTER INC"; model = "PG32UCDM";
+    width = 3840; height = 2160; scale = "2.0"; x = 0;
+  };
+  # On the 5080. It flickers at 240 Hz, with or without adaptive sync
+  main = asus // { connector = "HDMI-A-1"; refresh = 119880; vrr = true; enabled = true; primary = true; };
+  # The same monitor again through the dock, for the MacBook: off here
+  dockAsus = connector: asus // { inherit connector; refresh = 59997; vrr = true; enabled = false; primary = false; };
+  dell = connector: {
+    inherit connector; make = "Dell Inc."; model = "DELL U2722D";
+    width = 2560; height = 1440; refresh = 59951; vrr = false; scale = "1.5"; x = 1920;
+    enabled = true; primary = false;
+  };
+  # The dock's outputs come up as either number of each pair
+  asusPorts = map dockAsus [ "DP-4" "DP-5" ];
+  dellPorts = map dell [ "DP-6" "DP-7" ];
+in
 {
   imports = [
     ./modules/shell.nix
@@ -29,6 +47,11 @@
       nasIdentity = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE3BMqXSKAqbTD6RkRxSf69hOvIde5aLuTSbncqlWBjj";
     };
     cosmic.enable = true;
+    cosmic.displayLayouts =
+      [ [ main ] ]
+      ++ map (d: [ d main ]) dellPorts
+      ++ map (a: [ a main ]) asusPorts
+      ++ lib.concatMap (a: map (d: [ a d main ]) dellPorts) asusPorts;
     k8s.enable = true;
     catppuccinTheme.enable = true; # GTK icons and cursors only
     darkfiber.enable = true;     # everything else, matching Neovim
