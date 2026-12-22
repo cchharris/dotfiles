@@ -110,8 +110,9 @@ Each module defines a `cchharris.nixos.<name>.enable` option (mkEnableOption pat
 - `xrdp.nix` — RDP server (hobbynix only); X11 only, so it can't show Hyprland or COSMIC
 - `lamco-rdp.nix` — RDP into the running COSMIC desktop over Tailscale only (mainrig; its license covers one host)
 - `openrgb.nix` — RGB lighting for the case, RAM and Razer devices with OpenRGB (mainrig; ready for hobbynix)
-- `fan-control.nix` — CoolerControl daemon + GUI for fans and pumps (mainrig); curves are set in the GUI and kept in `/etc/coolercontrol`, not in the repo
-- `flatpak.nix` — Flatpak with Flathub, plus COSMIC Store on COSMIC hosts (mainrig)
+- `streamdeck.nix` — Elgato Stream Deck with OpenDeck from Flathub; keeps OpenRGB off the deck (mainrig)
+- `fan-control.nix` — CoolerControl daemon + GUI for fans and pumps (mainrig, hobbynix); curves are set in the GUI and kept in `/etc/coolercontrol`, not in the repo
+- `flatpak.nix` — Flatpak with Flathub (`apps` lists what to install), plus COSMIC Store on COSMIC hosts (mainrig)
 - `ssh-access.nix` — which of my machines may SSH in, by name; one 1Password key per machine (razer-blade, mainrig; the nas still lists its own)
 - `fail2ban.nix` — intrusion prevention (hobbynix, nas)
 - `secureboot.nix` — Secure Boot through lanzaboote (mainrig)

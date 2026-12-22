@@ -27,6 +27,7 @@
     openrgb.enable = true;  # case, fan, RAM and Razer lighting
     fanControl.enable = true;  # CoolerControl: radiator fans sat at 25% PWM without it
     flatpak.enable = true;  # and COSMIC Store
+    streamDeck.enable = true;  # OpenDeck from Flathub
     sshAccess = {
       enable = true;
       clients = [ "razer-blade" "hobbynix" ];

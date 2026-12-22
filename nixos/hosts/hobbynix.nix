@@ -23,6 +23,7 @@
     fail2ban.enable = true;
     gaming.enable = true;
     cachyos.enable = true;
+    fanControl.enable = true;  # CoolerControl. Check on the machine that it sees the fans, then set curves
   };
 
   # Bluetooth configuration

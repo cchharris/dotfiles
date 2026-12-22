@@ -9,9 +9,8 @@ Moved from Windows to a NixOS + Windows 11 dual boot on 2026-12-21/22. ASUS TUF 
 - [ ] Restore .gnupg, .kube and .talos from the NAS backup, fix permissions; then `talosctl --context homelab version`, `kubectl get nodes`
 - [ ] Restore anything else wanted from the backup (list below)
 - [ ] razer-blade has `~/mainrig-990pro-backup-2026-12-21` (copied off the 990 PRO before the wipe): move it to the NAS, don't delete it
-- [ ] Merge `feat/nvim-darkfiber` and `main` (conflicts in `CLAUDE.md`, `flake.nix`, `flake.lock`), then update nixpkgs. After that, delete the Discord 1.0.171 overlay in `desktop-common.nix`
+- [ ] Land `feat/nvim-darkfiber` on `main` (`main` is merged in), then update nixpkgs. After that, delete the Discord 1.0.171 overlay in `desktop-common.nix`
 - [ ] Windows: check Vanguard with Secure Boot on, then BitLocker on, key to 1Password
-- [ ] Remove the dead boot entry from before lanzaboote (`/boot/loader/entries/nixos-82a1bb8d*.conf`): its kernel is gone
 - [ ] Watch the Dell U2722D (see "Monitors and the dock")
 
 Backup: `\\192.168.1.20\data\mainrig-backup` (`/tank/data/mainrig-backup` on the NAS). Use the IP: `nas` resolves to the tailnet name and SMB fails. Holds Projects, repos, windows-secrets (.ssh .gnupg .kube .talos docker talsecret clusterconfig), wsl-secrets (+ uncommitted bosun/hawser work in wsl-worktrees.tgz), wow, Saved Games, Videos, Downloads pictures/PDFs, E\ folders. Talos secrets are also in the 1Password vault Homelab.
