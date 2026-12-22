@@ -99,7 +99,7 @@ This is a multi-platform dotfiles repo using Nix (NixOS + nix-darwin + Home Mana
 Each module defines a `cchharris.nixos.<name>.enable` option (mkEnableOption pattern). Modules are composed in `nixos/hosts/<hostname>.nix` and wired in `flake.nix`:
 - `defaults.nix` — locale, networking, base system packages, user account
 - `nvidia.nix` — NVIDIA GPU drivers (supports Optimus for razer-blade, standalone for hobbynix)
-- `gaming.nix` — Steam + Proton; includes the `nonSteamLaunchers` custom derivation (see below)
+- `gaming.nix` — Steam + Proton, WowUp-CF; `forceNvidia` keeps Steam off an iGPU, `libraryDirs` hands game drives to the user; includes the `nonSteamLaunchers` custom derivation (see below)
 - `hyprland.nix` — Hyprland WM, SDDM login (Catlogin theme, fetched pinned from GitHub), xdg-portal, hyprlock PAM
 - `gnome.nix` — GNOME (kept for reference; not used by any active host)
 - `cosmic.nix` — COSMIC desktop as a second session next to Hyprland, and the SDDM default (razer-blade), or the only session (mainrig); turns off system76-power (conflicts with TLP) and system76-scheduler (conflicts with ananicy + scx)
@@ -109,7 +109,9 @@ Each module defines a `cchharris.nixos.<name>.enable` option (mkEnableOption pat
 - `tailscale.nix` — Tailscale VPN (all NixOS hosts)
 - `xrdp.nix` — RDP server (hobbynix only); X11 only, so it can't show Hyprland or COSMIC
 - `lamco-rdp.nix` — RDP into the running COSMIC desktop over Tailscale only (mainrig; its license covers one host)
-- `openrgb.nix` — RGB lighting for the case, RAM and Razer devices with OpenRGB (mainrig)
+- `openrgb.nix` — RGB lighting for the case, RAM and Razer devices with OpenRGB (mainrig; ready for hobbynix)
+- `flatpak.nix` — Flatpak with Flathub, plus COSMIC Store on COSMIC hosts (mainrig)
+- `ssh-access.nix` — which of my machines may SSH in, by name; one 1Password key per machine (razer-blade, mainrig; the nas still lists its own)
 - `fail2ban.nix` — intrusion prevention (hobbynix, nas)
 - `secureboot.nix` — Secure Boot through lanzaboote (mainrig)
 - `zfs.nix` — ZFS pool support: autoscrub, autotrim, encrypted datasets via passphrase-prompt (nas only)
