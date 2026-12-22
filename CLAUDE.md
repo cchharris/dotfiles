@@ -87,7 +87,7 @@ This is a multi-platform dotfiles repo using Nix (NixOS + nix-darwin + Home Mana
 - `nixosConfigurations.hobbynix` — desktop PC (Hyprland + GTX 1080, xrdp, fail2ban)
 - `nixosConfigurations.nas`: headless NAS at 192.168.1.20 (ZFS, Samba, LanCache, ncps Nix cache, exporters + Scrutiny). Home-manager gives it shell and nvim only. It supports the homelab cluster (see "Homelab coupling")
 - `nixosConfigurations.mainrig` — main desktop (ASUS TUF X870-PLUS WIFI, Ryzen 9 9950X, RTX 5080, 64GB; COSMIC, lanzaboote Secure Boot). Dual boot: NixOS on the Samsung 9100 Pro 1TB, games on the Samsung 990 Pro 4TB (`/mnt/games-primary`), both LUKS+btrfs with TPM unlock. Windows 11 is on the Force MP510 with its own ESP: never touch it from Linux, boot it from the firmware menu (F8)
-  - Install notes, remaining bring-up steps, monitor and dock notes: `docs/mainrig-migration.md` (runbook) and `scripts/mainrig-install.sh` (partition + install)
+  - Remaining steps, disks, Secure Boot, monitor and dock notes: `docs/mainrig-migration.md` and `scripts/mainrig-install.sh` (partition + install)
 - `nixosConfigurations.aibox`: **speculative, not a real machine.** A planned headless dual-GPU inference box (RTX 5080 + RX 7900 XTX). Nothing runs this config
 - `darwinConfigurations.mac` — macOS system config via nix-darwin
 - `homeConfigurations.cchharris` — standalone Home Manager (non-NixOS Linux)
