@@ -35,6 +35,24 @@
   # can make its library there.
   systemd.tmpfiles.rules = [ "d /mnt/games-primary 0755 cchharris users -" ];
 
+  # Flatpak with Flathub. NixOS only installs COSMIC Store when Flatpak is on,
+  # and the store lists nothing without a remote.
+  services.flatpak.enable = true;
+  systemd.services.flathub-remote = {
+    description = "Add the Flathub Flatpak remote";
+    wantedBy = [ "multi-user.target" ];
+    wants = [ "network-online.target" ];
+    after = [ "network-online.target" ];
+    path = [ pkgs.flatpak ];
+    script = "flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo";
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      Restart = "on-failure";
+      RestartSec = 30;
+    };
+  };
+
   # Thunderbolt/USB4 device authorization. The Razer Thunderbolt 5 Dock's USB devices
   # stay off until it is approved once: sudo boltctl enroll --policy auto <uuid>
   services.hardware.bolt.enable = true;

@@ -51,7 +51,7 @@ in {
 
     # Install Nerd Font for terminal icons
     # ghostty-bin provides pre-built macOS binaries (pkgs.ghostty is broken on darwin)
-    # On NixOS hosts, ghostty is installed via the system module instead (nixos/modules/hyprland.nix,
+    # On NixOS hosts, ghostty is installed via the system module instead (nixos/modules/hyprland.nix, cosmic.nix,
     # gnome.nix), which wires up /run/opengl-driver for Mesa/EGL discovery. Standalone (non-NixOS)
     # Linux targets like work-linux/base lack that, so ghostty needs a nixGL wrapper to find the
     # host's real driver — detected via `osConfig == null`, which home-manager only sets when NOT

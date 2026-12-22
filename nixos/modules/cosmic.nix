@@ -13,6 +13,9 @@ in {
     # Enable common desktop features
     cchharris.nixos.desktop-common.enable = true;
 
+    # System-wide like hyprland.nix does it, so it finds the GPU driver
+    environment.systemPackages = [ pkgs.ghostty ];
+
     # Registers the cosmic-session with whichever display manager is running.
     # Where hyprland.nix already runs SDDM, SDDM stays the greeter; on a
     # COSMIC-only host (mainrig) cosmic-greeter takes over.
