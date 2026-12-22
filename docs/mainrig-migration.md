@@ -50,7 +50,7 @@ Progress (2026-12-21):
 - [x] sbctl keys created, lanzaboote enabled, boot files signed
 - [x] Own keys + Microsoft's enrolled, Secure Boot on (`bootctl status`: enabled (user)), Windows still boots. Never pick "Install Default Keys" in the BIOS: it erases ours
 - [x] `root` and `games-primary` each have the passphrase, a recovery key (1Password, tested) and TPM2 unlock on PCR 7
-- [ ] Reboot test: no passphrase prompt, both volumes mounted
+- [x] Reboot test: both volumes unlocked by TPM within about 4 s of boot and mounted, Secure Boot still on
 - [x] Dock approved in bolt (policy auto), its USB devices work
 
 If the TPM stops unlocking (a firmware update or Secure Boot key change alters PCR 7), type the passphrase and re-enroll each volume: `sudo systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrs=7 /dev/disk/by-uuid/<luks-uuid>`.
@@ -60,7 +60,7 @@ If the TPM stops unlocking (a firmware update or Secure Boot key change alters P
 - Cabling: ASUS PG32UCDM on the 5080's HDMI and also on the Razer Thunderbolt 5 Dock (on purpose, for the MacBook). Dell U2722D on the dock only. The dock is on the motherboard's USB4 port (ASM4242), so its video comes from the 9950X iGPU.
 - On mainrig the ASUS's dock output (`DP-4`) should be off: `cosmic-randr disable DP-4`. It came back on after one reboot.
 - The Dell goes dark at times, in Windows too, but never with the MacBook on the same dock. At a drop on 2026-12-21 the kernel saw no hotplug and logged no error.
-- ASM4242 firmware updated from Windows on 2026-12-21 (`200011.240722` -> `200111.250708`, ASUS PD-GX tool first, then ASM4242). Not known yet whether it stops the drops. On the first boot after it the dock link came up with 2 DP lanes instead of 4 and the Dell was stuck at 2048x1080 24 Hz.
+- ASM4242 firmware updated from Windows on 2026-12-21 (`200011.240722` -> `200111.250708`, ASUS PD-GX tool first, then ASM4242). Not known yet whether it stops the drops. On both boots after it the dock link had 2 DP lanes instead of 4 and the Dell was stuck at 2048x1080 24 Hz; on the second the USB4 link was also 20 Gb/s instead of 40.
 - Fallback: a direct cable from the 5080 to the Dell's other input.
 
 1. Secure Boot (see the `nixos/modules/secureboot.nix` header): `sudo sbctl create-keys` -> set `cchharris.nixos.secureboot.enable = true` in `nixos/hosts/mainrig.nix` -> `sudo nixos-rebuild switch --flake ~/dotfiles#mainrig` -> `sudo sbctl verify` -> firmware Setup Mode -> `sudo sbctl enroll-keys --microsoft` -> enable Secure Boot -> `bootctl status`.
