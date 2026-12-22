@@ -46,6 +46,13 @@ systemd-boot won't list Windows (separate ESP): use the firmware boot menu (F8).
 
 ## Phase 03 post-install, in this order
 
+Progress (2026-12-21):
+- [x] sbctl keys created, lanzaboote enabled, boot files signed
+- [ ] Firmware Setup Mode, `sbctl enroll-keys --microsoft`, Secure Boot on, Windows still boots
+- [ ] TPM + recovery key on `root` and `games-primary`, reboot with no prompt
+- [ ] Dock approved once: `sudo boltctl enroll --policy auto <uuid>` (`boltctl list`), brings back its USB devices
+- [ ] Dell U2722D drops out through the Razer Thunderbolt 5 Dock (Windows too; a MacBook on the same dock is fine). Suspect the ASM4242 USB4 firmware (`200011.240722`): from Windows, run the ASUS PD + ASM4242 firmware tool from the board support page
+
 1. Secure Boot (see the `nixos/modules/secureboot.nix` header): `sudo sbctl create-keys` -> set `cchharris.nixos.secureboot.enable = true` in `nixos/hosts/mainrig.nix` -> `sudo nixos-rebuild switch --flake ~/dotfiles#mainrig` -> `sudo sbctl verify` -> firmware Setup Mode -> `sudo sbctl enroll-keys --microsoft` -> enable Secure Boot -> `bootctl status`.
 2. TPM-enroll **both** LUKS volumes: `hardware/mainrig.nix` has `tpm2-device=auto` on root and games-primary, and once root unlocks by TPM no passphrase is typed for the other to reuse:
    `sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 /dev/disk/by-uuid/<luks-uuid>` for each (UUIDs in `hardware/mainrig.nix`).
