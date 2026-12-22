@@ -18,6 +18,31 @@ let
   cfg = config.cchharris.home.cosmic;
   repoConfig = ../cosmic/config;
 
+  bool = b: if b then "r#true" else "r#false";
+  ronLayout = outputs: ''
+    ${"        "}[
+    ${lib.concatMapStrings (o: ''
+      ${"            "}(
+      ${"                "}connector: "${o.connector}",
+      ${"                "}make: "${o.make}",
+      ${"                "}model: "${o.model}",
+      ${"            "}),
+    '') outputs}${"        "}]: [
+    ${lib.concatMapStrings (o: ''
+      ${"            "}(
+      ${"                "}mode: ((${toString o.width}, ${toString o.height}), Some(${toString o.refresh})),
+      ${"                "}vrr: ${bool o.vrr},
+      ${"                "}scale: ${o.scale},
+      ${"                "}transform: Normal,
+      ${"                "}position: (${toString o.x}, 0),
+      ${"                "}enabled: ${bool o.enabled},
+      ${"                "}xwayland_primary: ${lib.boolToString o.primary},
+      ${"            "}),
+    '') outputs}${"        "}],
+  '';
+  declaredOutputs = pkgs.writeText "cosmic-outputs.ron"
+    (lib.concatMapStrings ronLayout cfg.displayLayouts);
+
   cosmicCapture = pkgs.writeShellScriptBin "cosmic-capture" ''
     set -euo pipefail
     live="''${XDG_CONFIG_HOME:-$HOME/.config}/cosmic"
@@ -47,6 +72,18 @@ let
 in {
   options.cchharris.home.cosmic = {
     enable = lib.mkEnableOption "COSMIC desktop user settings";
+
+    displayLayouts = lib.mkOption {
+      type = lib.types.listOf (lib.types.listOf lib.types.attrs);
+      default = [ ];
+      description = ''
+        Display layouts, one per set of connected monitors, each sorted by
+        connector. COSMIC saves a layout per set of connector names, so a dock
+        that renumbers its outputs looks like new monitors and falls back to
+        defaults. Applied at boot when changed here; tweaks made in Settings
+        are kept until then. See home/mainrig.nix.
+      '';
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -105,5 +142,21 @@ in {
         fi
       done
     '';
+
+    # A running cosmic-comp would overwrite the file, so during a session this
+    # waits for the next boot (home-manager activates before login).
+    home.activation.cosmicOutputs = lib.mkIf (cfg.displayLayouts != [ ])
+      (lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        stamp="${config.xdg.stateHome}/cosmic-dotfiles/outputs.ron"
+        if ! cmp -s ${declaredOutputs} "$stamp" 2>/dev/null; then
+          if ${pkgs.procps}/bin/pgrep -u "$(id -u)" cosmic-comp >/dev/null; then
+            echo "COSMIC is running: display layouts will be applied at the next boot"
+          elif run ${pkgs.python3}/bin/python3 ${../cosmic/merge-outputs.py} ${declaredOutputs} \
+              "${config.xdg.stateHome}/cosmic-comp/outputs.ron"; then
+            run mkdir -p "$(dirname "$stamp")"
+            run install -m 644 ${declaredOutputs} "$stamp"
+          fi
+        fi
+      '');
   };
 }
