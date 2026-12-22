@@ -267,6 +267,8 @@
         ./nixos/modules/gaming.nix
         ./nixos/modules/cosmic.nix
         ./nixos/modules/tailscale.nix
+        ./nixos/modules/cachyos-kernel.nix
+        inputs.chaotic.nixosModules.default
         inputs.lanzaboote.nixosModules.lanzaboote
         ./nixos/modules/cachyos.nix
         ./nixos/modules/secureboot.nix

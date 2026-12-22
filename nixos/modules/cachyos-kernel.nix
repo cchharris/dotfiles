@@ -1,9 +1,9 @@
-# The actual linux-cachyos kernel: EEVDF+BORE scheduler, via chaotic-nyx's binary
-# cache. https://github.com/chaotic-cx/nyx
+# The actual linux-cachyos kernel, via chaotic-nyx's binary cache.
+# https://github.com/chaotic-cx/nyx
 #
-# This is the piece [[cachyos.nix]]'s userspace tweaks can't reach — BORE is a
-# scheduling-heuristic patch to the kernel itself, not something sched-ext or a
-# sysctl can replicate. Requires inputs.chaotic (flake.nix) and
+# These are the kernel patches [[cachyos.nix]]'s userspace tweaks can't reach. This
+# build has no BORE scheduler (no CONFIG_SCHED_BORE in 7.4.0's /proc/config.gz);
+# scheduling is sched-ext's scx_lavd, from cachyos.nix. Requires inputs.chaotic (flake.nix) and
 # inputs.chaotic.nixosModules.default (razer-blade's module list) for the
 # linuxPackages_cachyos-gcc/nvidia_cachyos-gcc attributes and binary cache to exist.
 #
@@ -13,14 +13,14 @@
 # doesn't support, breaking things — openrazer included (see
 # https://github.com/chaotic-cx/nyx/issues/1178, confirmed by reproducing a build
 # failure in `grep`'s gnulib-tests on 2026-08-16). The GCC variant sidesteps that
-# whole path at the cost of the LTO gains; BORE itself is unaffected either way.
+# whole path at the cost of the LTO gains.
 { config, lib, pkgs, ... }:
 
 let
   cfg = config.cchharris.nixos.cachyosKernel;
 in {
   options.cchharris.nixos.cachyosKernel = {
-    enable = lib.mkEnableOption "linux-cachyos kernel (BORE scheduler) via chaotic-nyx";
+    enable = lib.mkEnableOption "linux-cachyos kernel via chaotic-nyx";
   };
 
   config = lib.mkIf cfg.enable {

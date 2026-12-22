@@ -22,7 +22,8 @@
     };
     cosmic.enable = true;  # COSMIC only for now; Hyprland is off
     tailscale.enable = true;
-    cachyos.enable = true;  # tweaks only, on the stock kernel (cachyosKernel is razer-blade's)
+    cachyos.enable = true;
+    cachyosKernel.enable = true;  # needs 7.1 or newer, see below
     lamcoRdp.enable = true;  # RDP over Tailscale; licensed for one host only
     openrgb.enable = true;  # case, fan, RAM and Razer lighting
     fanControl.enable = true;  # CoolerControl: radiator fans sat at 25% PWM without it
@@ -36,10 +37,10 @@
     secureboot.enable = true;  # lanzaboote; keys in /var/lib/sbctl (see nixos/modules/secureboot.nix)
   };
 
-  # Newest kernel instead of the default LTS one: the MT7925 Bluetooth chip often
-  # times out while loading its firmware ("Execution of wmt command timed out"),
-  # and 6.18 lacks the driver fix that resets it and retries.
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  # Any other kernel has to be 7.1 or newer (linuxPackages_latest is fine, the default
+  # LTS isn't): the MT7925 Bluetooth chip often times out while loading its firmware
+  # ("Execution of wmt command timed out"), and 6.18 lacks the driver fix that resets
+  # it and retries.
 
   # zram swap instead of a disk swap partition — comfortable given 64GB RAM
   zramSwap = {
