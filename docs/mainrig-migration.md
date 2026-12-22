@@ -57,6 +57,8 @@ Progress (2026-12-21):
 - [x] Discord 1.0.171 starts (overlay in `desktop-common.nix`; delete it after the next nixpkgs update)
 - [x] SSH: razer-blade and hobbynix keys authorized, no root login. mainrig's own key is "SSH - chris-home-desk"
 - [x] NonSteamLaunchers' prefix (Battle.net and everything installed in it) is on the game drive: `/mnt/games-primary/NonSteamLaunchers`, linked from `~/.local/share/Steam/steamapps/compatdata/4206469918`. NSL's "start fresh" may not follow the link
+- [x] RGB: OpenRGB finds the RAM, 5080, motherboard, NZXT controller, Razer mouse/mat/dock, ASUS monitor and Stream Deck. Not the Huntsman V3 Pro 8KHz (OpenRazer has it) or the Kraken `1e71:300e`
+- [x] Steam and games run on the 5080 (`gaming.forceNvidia`): COSMIC starts apps pinned to the 9950X iGPU
 - [ ] SSH: test a key login, then `PasswordAuthentication = false`. Authorize mainrig's key on the NAS
 - [ ] RDP: `lamco-rdp.nix`, Tailscale only. First connection: pick the screen and "Always allow" in COSMIC's dialog
 - [ ] Merge `main` (conflicts in `flake.nix` and `flake.lock`)
