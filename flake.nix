@@ -55,6 +55,11 @@
       url = "https://github.com/lamco-admin/lamco-rdp-server/releases/download/v1.4.6/lamco-rdp-server-nix-1.4.6.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Rex terminal multiplexer (home/modules/rex.nix). Prebuilt release binary on
+    # the stable channel; flake.lock pins the exact release, `nix flake update rex`
+    # moves to the newest. Not following our nixpkgs: it only uses nixpkgs for
+    # patchelf/glibc around the binary, and its own pin is what upstream tests.
+    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
   };
 
   outputs = { self, nixpkgs, home-manager, nix-darwin, ... }@inputs:

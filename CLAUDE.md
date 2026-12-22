@@ -132,7 +132,7 @@ Each module defines a `cchharris.nixos.<name>.enable` option (mkEnableOption pat
 ### Home Manager modules (`home/modules/`)
 
 Each module defines a `cchharris.home.<name>.enable` option:
-- `shell.nix` — zsh + starship prompt + CLI tools (eza, bat, fd, fzf, claude-code, zoxide, direnv); 1Password SSH agent socket
+- `shell.nix` — zsh + starship prompt + CLI tools (eza, bat, fd, fzf, claude-code, pi, zoxide, direnv); 1Password SSH agent socket
 - `editor.nix` — Neovim with Nix-managed LSP servers and formatters; deploys `dot_config/nvim` via `xdg.configFile`
 - `terminal.nix` — Ghostty config
 - `git.nix` — git config, delta pager
@@ -142,6 +142,7 @@ Each module defines a `cchharris.home.<name>.enable` option:
 - `darkfiber.nix` — Darkfiber theming (razer-blade, hobbynix, nas, mainrig): ghostty, starship, zsh, fzf, bat, zellij, btop, hyprlock, walker, wayle, ashell. Theme files come from the `darkfiber` flake input (pinned in flake.lock; bump with `nix flake update darkfiber`). Modules read `config.cchharris.home.darkfiber.colors`, which also carries Catppuccin's color names
 - `k8s.nix` — talosctl, kubectl, flux, talhelper, helm, k9s + aliases for the homelab cluster (razer-blade, mainrig)
 - `npm-cli.nix` — npm-installed global CLIs not in nixpkgs
+- `rex.nix` — Rex terminal multiplexer from its own flake (`rex` input): CLI, xterm-rex terminfo, ssh guard, and a personal server as a systemd user service on Linux (razer-blade)
 - `gnome.nix` — GNOME dconf settings (used by `base.nix` / standalone HM only)
 - `cosmic.nix` — COSMIC user settings: copies `home/cosmic/config` into `~/.config/cosmic` (writable copies, only keys changed in the repo); `cosmic-capture` copies non-default live settings back into the repo
 

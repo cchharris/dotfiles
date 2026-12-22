@@ -114,6 +114,7 @@ in {
       duf          # Better df
       tldr         # Simplified man pages
       claude-code  # Claude AI assistant CLI
+      pi-coding-agent # pi (pi.dev): minimal, extensible coding-agent CLI; config in ~/.pi/agent
       (callPackage ../../pkgs/herdr.nix {}) # Terminal workspace manager for AI coding agents
       herdr-core   # herdr-core/hc: runs the Herdr app's terminals (also on remote machines it attaches)
     ] ++ lib.optionals (!pkgs.stdenv.hostPlatform.isDarwin) [
