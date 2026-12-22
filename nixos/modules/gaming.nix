@@ -30,6 +30,9 @@ let
     pkgs.zenity pkgs.unzip pkgs.p7zip pkgs.rsync
     nsl-python pkgs.winetricks pkgs.cabextract
     pkgs.gnused pkgs.gawk pkgs.coreutils pkgs.findutils
+    # NSL runs `killall steam` and then waits for Steam to exit: without killall it
+    # waits forever after the first scan and its window never opens
+    pkgs.psmisc
     # Launcher picker GUI sizes itself from xrandr; without it the Python crashes
     # and NSL reports "No launchers selected"
     pkgs.xrandr

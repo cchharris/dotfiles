@@ -88,4 +88,6 @@ Cold boot unlocks both volumes with no prompt and the game drive mounts; each re
 
 ## Later
 
+HDR: COSMIC 1.11 has none (pop-os/cosmic-comp#1384). Decided 2026-12-21 to stay on COSMIC as is and use Windows for HDR until it does: no Plasma, gamescope session or cosmic-hdr build.
+
 Merge `feat/nvim-darkfiber` into main. Lutris/Battle.net for WoW, Windows VM, GPU passthrough, scx tuning.
