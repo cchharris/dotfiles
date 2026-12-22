@@ -36,7 +36,8 @@ Boot Windows from the firmware menu (F8): systemd-boot can't list it, because it
 ## Monitors and the dock
 
 - Cabling: ASUS PG32UCDM on the 5080's HDMI and also on the Razer Thunderbolt 5 Dock (on purpose, for the MacBook). Dell U2722D on the dock only. The dock is on the motherboard's USB4 port (ASM4242), so its video comes from the 9950X iGPU.
-- On mainrig the ASUS's dock output should be off: `cosmic-randr disable DP-4`.
+- The layout (ASUS 120 Hz, Dell at 150% on its right, the ASUS's dock output off) is declared in `home/mainrig.nix` for every connector set seen so far. COSMIC saves one layout per set of connector names and the dock renumbers its outputs (DP-4/5, DP-6/7), so a new number would start from defaults: add it there. It is applied at boot, only when changed.
+- Black screen after login: the dock came up with 2 of 4 DisplayPort lanes, and cosmic-comp quit with "Backend initialized without output". Workaround: plug the dock in at the login screen.
 - The Dell went dark at times, in Windows too, but never with the MacBook on the same dock. During the drop on 2026-12-21 the kernel saw no hotplug and logged no error. Later that evening the ASM4242 firmware was updated from Windows (`200011.240722` -> `200111.250708`, ASUS PD-GX tool first, then ASM4242). No drop reported since.
 - Dell at low resolution: check `rx_speed` in `/sys/bus/thunderbolt/devices/0-1/`. At 10.0 Gb/s, power cycle the dock (USB-C and power unplugged). At 20.0 Gb/s, COSMIC remembered the wrong mode: `cosmic-randr mode DP-6 2560 1440 --refresh 59.951` (the connector is sometimes `DP-7`).
 - Fallback for the Dell: a direct cable from the 5080 to its other input.
@@ -45,10 +46,12 @@ Boot Windows from the firmware menu (F8): systemd-boot can't list it, because it
 
 ## Hardware and app quirks
 
-- Bluetooth (MediaTek MT7925, `13d3:3602`): its firmware load often times out. On 6.18 it stayed dead; on `linuxPackages_latest` (7.3.7) the driver resets the chip and it comes up about 30 s after boot. Stay on 7.1 or newer.
+- Bluetooth (MediaTek MT7925, `13d3:3602`): its firmware load often times out. On 6.18 it stayed dead; on 7.1 and newer the driver resets the chip and it comes up about 30 s after boot. Stay on 7.1 or newer.
 - COSMIC starts apps pinned to the 9950X iGPU, so `gaming.forceNvidia` puts Steam and its games back on the 5080.
 - NonSteamLaunchers' prefix (Battle.net and everything installed in it, WoW included) is `/mnt/games-primary/NonSteamLaunchers`, linked from `~/.local/share/Steam/steamapps/compatdata/4206469918`. NSL's "start fresh" may not follow the link.
 - WoW addons: WowUp-CF, pointed at `.../NonSteamLaunchers/pfx/drive_c/Program Files (x86)/World of Warcraft`.
+- Kernel: linux-cachyos 7.4 since 2026-12-22. The last 7.3.7 system is generation 16 in the boot menu.
+- NZXT fan controller (`1e71:2020`): sometimes ignores the driver's detect command at boot. Reads of its hwmon files then hang and CoolerControl leaves the case fans at 25%. `fan-control.nix` repeats the command before CoolerControl starts; look for "NZXT fan controller answered" in `journalctl -b -u coolercontrold`.
 - OpenRGB finds the RAM, 5080, motherboard, NZXT controller, Razer mouse/mat/dock, ASUS monitor and Stream Deck. Not the Huntsman V3 Pro 8KHz (OpenRazer supports it) or the Kraken `1e71:300e`.
 - 1Password's SSH agent has to be switched on once in the app: it rejects the setting home-manager writes.
 
