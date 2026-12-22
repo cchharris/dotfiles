@@ -3,6 +3,16 @@
 
 let
   cfg = config.cchharris.nixos.tailscale;
+
+  # tailscaled 1.104 rejects the NotifyInitialNetMap and NotifyRateLimit IPN bus
+  # bits that trayscale 0.19 subscribes with ("start IPN bus watcher err=400"),
+  # so 0.19 never shows a tray icon. Fixed in trayscale 0.20, whose build
+  # changed enough that the recipe is vendored (pkgs/trayscale.nix) rather
+  # than overridden. Falls back to nixpkgs once the pin ships 0.20 or newer.
+  trayscale =
+    if lib.versionOlder pkgs.trayscale.version "0.20.0"
+    then pkgs.callPackage ../../pkgs/trayscale.nix {}
+    else pkgs.trayscale;
 in {
   options.cchharris.nixos.tailscale = {
     enable = lib.mkEnableOption "Tailscale VPN";
@@ -50,7 +60,7 @@ in {
       };
     };
 
-    environment.systemPackages = with pkgs; [
+    environment.systemPackages = [
       trayscale  # GTK4 systray applet for Tailscale
     ];
   };
