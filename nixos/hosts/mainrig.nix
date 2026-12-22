@@ -18,11 +18,15 @@
       openDrivers = true;  # required for RTX 50-series (Blackwell) — closed driver doesn't support it
       optimus.enable = false;  # single GPU desktop
     };
-    gaming.enable = true;
+    gaming = {
+      enable = true;
+      forceNvidia = true;  # the 9950X iGPU drives the dock, and COSMIC would start Steam on it
+    };
     cosmic.enable = true;  # COSMIC only for now; Hyprland is off
     tailscale.enable = true;
     cachyos.enable = true;  # tweaks only, on the stock kernel (cachyosKernel is razer-blade's)
     lamcoRdp.enable = true;  # RDP over Tailscale; licensed for one host only
+    openrgb.enable = true;  # case, fan, RAM and Razer lighting
     secureboot.enable = true;  # lanzaboote; keys in /var/lib/sbctl (see nixos/modules/secureboot.nix)
   };
 

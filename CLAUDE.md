@@ -109,6 +109,7 @@ Each module defines a `cchharris.nixos.<name>.enable` option (mkEnableOption pat
 - `tailscale.nix` — Tailscale VPN (all NixOS hosts)
 - `xrdp.nix` — RDP server (hobbynix only); X11 only, so it can't show Hyprland or COSMIC
 - `lamco-rdp.nix` — RDP into the running COSMIC desktop over Tailscale only (mainrig; its license covers one host)
+- `openrgb.nix` — RGB lighting for the case, RAM and Razer devices with OpenRGB (mainrig)
 - `fail2ban.nix` — intrusion prevention (hobbynix, nas)
 - `secureboot.nix` — Secure Boot through lanzaboote (mainrig)
 - `zfs.nix` — ZFS pool support: autoscrub, autotrim, encrypted datasets via passphrase-prompt (nas only)

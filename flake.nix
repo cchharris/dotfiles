@@ -255,6 +255,7 @@
         inputs.lanzaboote.nixosModules.lanzaboote
         ./nixos/modules/cachyos.nix
         ./nixos/modules/secureboot.nix
+        ./nixos/modules/openrgb.nix
         inputs.lamco-rdp-server.nixosModules.default
         ./nixos/modules/lamco-rdp.nix
         inputs.catppuccin.nixosModules.catppuccin
