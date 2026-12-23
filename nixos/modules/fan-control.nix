@@ -43,10 +43,17 @@ let
 in {
   options.cchharris.nixos.fanControl = {
     enable = lib.mkEnableOption "fan and pump control with CoolerControl";
+    nzxtCommandDelay = lib.mkEnableOption ''
+      a patched driver for the NZXT RGB & Fan Controller that spaces out its commands,
+      for when one fan ignores its curve (pkgs/nzxt-smart2-delay)'';
   };
 
   config = lib.mkIf cfg.enable {
     programs.coolercontrol.enable = true;
+
+    boot.extraModulePackages = lib.mkIf cfg.nzxtCommandDelay [
+      (config.boot.kernelPackages.callPackage ../../pkgs/nzxt-smart2-delay { })
+    ];
 
     systemd.services = lib.mkMerge [
       { coolercontrold.serviceConfig.ExecStartPre = [ "-${wakeNzxt}" ]; }
