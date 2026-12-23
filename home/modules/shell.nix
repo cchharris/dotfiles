@@ -42,8 +42,10 @@ in {
       shellAliases = {
         ll = "ls -la";
         cat = "bat";
-        update = "sudo nixos-rebuild boot --flake ~/dotfiles#$(hostname)";
-        hm = "sudo nixos-rebuild switch --flake ~/dotfiles#$(hostname)";
+        # nh picks the host by hostname, shows the package changes and asks first. No
+        # sudo: it asks for it when it needs it.
+        update = "nh os boot --ask ~/dotfiles";
+        hm = "nh os switch --ask ~/dotfiles";
       };
 
       plugins = [
@@ -108,11 +110,14 @@ in {
       fd           # Better find
       fzf          # Fuzzy finder
       ripgrep      # Better grep
+      jq           # JSON on the command line
+      yq-go        # The same for YAML (yq)
       htop         # Process viewer
       tree         # Directory tree
       dust         # Better du
       duf          # Better df
       tldr         # Simplified man pages
+      nh           # nixos-rebuild with a package diff; the hm and update aliases use it
       claude-code  # Claude AI assistant CLI
       pi-coding-agent # pi (pi.dev): minimal, extensible coding-agent CLI; config in ~/.pi/agent
       (callPackage ../../pkgs/herdr.nix {}) # Terminal workspace manager for AI coding agents
