@@ -84,6 +84,14 @@ in {
         are kept until then. See home/mainrig.nix.
       '';
     };
+
+    displayLayoutsFile = lib.mkOption {
+      type = lib.types.path;
+      internal = true;
+      readOnly = true;
+      default = declaredOutputs;
+      description = "displayLayouts in cosmic-comp's format, for the login screen (nixos/modules/cosmic.nix).";
+    };
   };
 
   config = lib.mkIf cfg.enable {

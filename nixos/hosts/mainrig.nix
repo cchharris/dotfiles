@@ -25,10 +25,12 @@
     cachyos.enable = true;
     cachyosKernel.enable = true;  # needs 7.1 or newer, see below
     lamcoRdp.enable = true;  # RDP over Tailscale; licensed for one host only
-    openrgb.enable = true;  # case, fan, RAM and Razer lighting
+    openrgb.enable = true;  # case, fan, RAM and dock lighting
     fanControl.enable = true;  # CoolerControl: radiator fans sat at 25% PWM without it
     flatpak.enable = true;  # and COSMIC Store
     streamDeck.enable = true;  # OpenDeck from Flathub
+    openrazer.enable = true;  # Huntsman, Basilisk and Goliathus; OpenRGB has the dock's lights
+    usb4Dock.enable = true;
     sshAccess = {
       enable = true;
       clients = [ "razer-blade" "hobbynix" ];
