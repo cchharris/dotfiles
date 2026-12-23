@@ -5,6 +5,12 @@
 #   git clone -b <branch> https://github.com/cchharris/dotfiles && cd dotfiles
 #   sudo ./scripts/mainrig-install.sh
 #
+# Before a reinstall, in that clone (nixos-install fails otherwise):
+#   - nixos/hosts/mainrig.nix: secureboot.enable = false. The signing keys in
+#     /var/lib/sbctl are gone; nixos/modules/secureboot.nix has the order.
+#   - productivity-suite.nix builds from /home/cchharris/Repos/bosun, which the ISO
+#     doesn't have: comment out its line in flake.nix and productivitySuite in the host.
+#
 # Layout (matches hardware/mainrig.nix):
 #   ROOT disk (Samsung 9100 PRO 1TB):  p1 = 1 GiB ESP (FAT32, label ESP-NIXOS)
 #                                      p2 = LUKS2 "root" -> btrfs "nixos" with
@@ -165,13 +171,17 @@ findmnt -R "$TARGET"
 
 echo "== filling UUIDs into hardware/mainrig.nix"
 uuid() { blkid -s UUID -o value "$1"; }
-sed -i \
-  -e "s|REPLACE-ME-ROOT-LUKS-UUID|$(uuid "$ROOT_PART")|" \
-  -e "s|REPLACE-ME-GAMES-PRIMARY-LUKS-UUID|$(uuid "$G1_PART")|" \
-  -e "s|REPLACE-ME-ESP-UUID|$(uuid "$ESP_PART")|" \
+ROOT_UUID=$(uuid "$ROOT_PART"); G1_UUID=$(uuid "$G1_PART"); ESP_UUID=$(uuid "$ESP_PART")
+# Matched by position, not by old value: on a reinstall the file holds the last install's UUIDs
+sed -i -E \
+  -e "/^ *root = \{ device/s|(/dev/disk/by-uuid/)[^\"]+|\1$ROOT_UUID|" \
+  -e "/^ *games-primary = \{ device/s|(/dev/disk/by-uuid/)[^\"]+|\1$G1_UUID|" \
+  -e "/fileSystems\.\"\/boot\"/,/device = /s|(/dev/disk/by-uuid/)[^\"]+|\1$ESP_UUID|" \
   "$HW"
 git -C "$REPO" --no-pager diff -- hardware/mainrig.nix || true
-if grep -q 'REPLACE-ME-' "$HW"; then die "placeholders left in $HW"; fi
+for id in "$ROOT_UUID" "$G1_UUID" "$ESP_UUID"; do
+  [[ -n "$id" ]] && grep -q "/dev/disk/by-uuid/$id\"" "$HW" || die "UUID '$id' did not make it into $HW"
+done
 
 if [[ "${SKIP_INSTALL:-0}" == 1 ]]; then
   echo "SKIP_INSTALL=1: stopping before nixos-install. Everything is mounted under $TARGET."
