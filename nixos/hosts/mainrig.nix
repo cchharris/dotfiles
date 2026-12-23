@@ -29,6 +29,7 @@
     fanControl.enable = true;  # CoolerControl: radiator fans sat at 25% PWM without it
     flatpak.enable = true;  # and COSMIC Store
     streamDeck.enable = true;  # OpenDeck from Flathub
+    productivitySuite.enable = true;  # bosun, hawser, gangway, lookout, berth
     openrazer.enable = true;  # Huntsman, Basilisk and Goliathus; OpenRGB has the dock's lights
     sshAccess = {
       enable = true;
