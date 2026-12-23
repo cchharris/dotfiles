@@ -15,7 +15,10 @@ let
     width = 2560; height = 1440; refresh = 59951; vrr = false; scale = "1.5"; x = 1920;
     enabled = true; primary = false;
   };
-  # The dock's outputs come up as either number of each pair
+  # Through the dock the Dell has had two cables. USB-C to DisplayPort: one signal
+  # split between both monitors, with the ASUS on DP-4/5 and the Dell on DP-6/7.
+  # USB-C to HDMI (since 2026-12-22): one output each, DP-4 and DP-5, either way round.
+  # Lists are sorted by connector.
   asusPorts = map dockAsus [ "DP-4" "DP-5" ];
   dellPorts = map dell [ "DP-6" "DP-7" ];
 in
@@ -51,7 +54,12 @@ in
       [ [ main ] ]
       ++ map (d: [ d main ]) dellPorts
       ++ map (a: [ a main ]) asusPorts
-      ++ lib.concatMap (a: map (d: [ a d main ]) dellPorts) asusPorts;
+      ++ lib.concatMap (a: map (d: [ a d main ]) dellPorts) asusPorts
+      ++ map (d: [ d main ]) (map dell [ "DP-4" "DP-5" ])
+      ++ [
+        [ (dockAsus "DP-4") (dell "DP-5") main ]
+        [ (dell "DP-4") (dockAsus "DP-5") main ]
+      ];
     k8s.enable = true;
     catppuccinTheme.enable = true; # GTK icons and cursors only
     darkfiber.enable = true;     # everything else, matching Neovim

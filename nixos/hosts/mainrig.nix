@@ -51,6 +51,10 @@
 
   services.openssh.settings.AllowUsers = [ "cchharris" ];
 
+  # The mouse is wired here, and its idle wireless receiver never reports a battery
+  # level: the daemon asked again every 10 s and filled the kernel log.
+  hardware.openrazer.batteryNotifier.enable = false;
+
   # Thunderbolt/USB4 device authorization. The Razer Thunderbolt 5 Dock's USB devices
   # stay off until it is approved once: sudo boltctl enroll --policy auto <uuid>
   services.hardware.bolt.enable = true;
