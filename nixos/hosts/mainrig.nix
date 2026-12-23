@@ -26,7 +26,10 @@
     cachyosKernel.enable = true;  # needs 7.1 or newer, see below
     lamcoRdp.enable = true;  # RDP over Tailscale; licensed for one host only
     openrgb.enable = true;  # case, fan, RAM and dock lighting
-    fanControl.enable = true;  # CoolerControl: radiator fans sat at 25% PWM without it
+    fanControl = {
+      enable = true;  # CoolerControl: radiator fans sat at 25% PWM without it
+      nzxtCommandDelay = true;  # fan 2 ignored its curve without it
+    };
     flatpak.enable = true;  # and COSMIC Store
     streamDeck.enable = true;  # OpenDeck from Flathub
     productivitySuite.enable = true;  # bosun, hawser, gangway, lookout, berth
