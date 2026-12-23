@@ -9,10 +9,7 @@
   cchharris.nixos = {
     # Use the NAS's Nix cache (nix-cache.nix on the nas host). Falls back to
     # cache.nixos.org if it is unreachable (e.g. away from home).
-    nixCacheClient = {
-      enable = true;
-      publicKey = "nas.home:eM8MwxmFJwDMTB47j/5R7XAf8Vgg+HceUvVFlxNqWWs=";
-    };
+    nixCacheClient.enable = true;
     nvidia = {
       enable = true;
       openDrivers = false;  # Using proprietary drivers
@@ -26,6 +23,7 @@
     fail2ban.enable = true;
     gaming.enable = true;
     cachyos.enable = true;
+    fanControl.enable = true;  # CoolerControl. Check on the machine that it sees the fans, then set curves
   };
 
   # Bluetooth configuration

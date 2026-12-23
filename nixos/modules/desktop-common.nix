@@ -11,6 +11,26 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
+    # Discord 1.0.171 as first packaged can't find its own modules and quits right
+    # after launch ("Cannot find module 'discord_desktop_core'", nixpkgs #587050).
+    # nixpkgs fixed it on 2026-12-02: this only touches that version, delete it once
+    # flake.lock is past that date.
+    nixpkgs.overlays = [
+      (final: prev: {
+        discord = if prev.discord.version != "1.0.171" then prev.discord else prev.discord.override {
+          unwrappedDiscord = prev.discord.unwrappedDiscord.overrideAttrs (old: {
+            nativeBuildInputs = old.nativeBuildInputs ++ [ final.jq ];
+            postInstall = (old.postInstall or "") + ''
+              app=$out/opt/Discord
+              jq --arg root "$app/modules" '. + { disableUpdater: true, localModulesRoot: $root }' \
+                "$app/resources/build_info.json" > build_info.json
+              install -m444 build_info.json "$app/resources/build_info.json"
+            '';
+          });
+        };
+      })
+    ];
+
     # Audio with PipeWire (shared by both GNOME and Hyprland)
     services.pulseaudio.enable = false;
     security.rtkit.enable = true;
@@ -64,6 +84,14 @@ in {
     # 1Password is the SSH agent. gnome-keyring (pulled in by COSMIC) would
     # otherwise start gcr's agent and point the session's SSH_AUTH_SOCK at it.
     services.gnome.gcr-ssh-agent.enable = false;
+    # COSMIC starts through a bash login shell, which doesn't read
+    # home-manager's variables. Without this it prints "Environment variable
+    # $SSH_AUTH_SOCK not set" on the black screen at login and logout.
+    environment.extraInit = ''
+      if [ -z "$SSH_AUTH_SOCK" ] && [ -d "$HOME/.1password" ]; then
+        export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"
+      fi
+    '';
 
     # KDE Connect (phone integration: notifications, clipboard sync, file transfer)
     programs.kdeconnect.enable = true;

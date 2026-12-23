@@ -43,6 +43,24 @@
       url = "github:Itszuvalex/darkfiber";
       flake = false;
     };
+    # My productivity suite, from the local checkout: the repo is private. Only
+    # mainrig uses it (nixos/modules/productivity-suite.nix).
+    productivity-suite = {
+      url = "git+file:///home/cchharris/Repos/bosun";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # Secure Boot for systemd-boot (nixos/modules/secureboot.nix). Pinned to a
+    # release tag: lanzaboote's main branch moves its options around.
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # RDP server for Wayland desktops (nixos/modules/lamco-rdp.nix). Each release
+    # publishes its own flake tarball: change the version in both places.
+    lamco-rdp-server = {
+      url = "https://github.com/lamco-admin/lamco-rdp-server/releases/download/v1.4.6/lamco-rdp-server-nix-1.4.6.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # Rex terminal multiplexer (home/modules/rex.nix). Prebuilt release binary on
     # the stable channel; flake.lock pins the exact release, `nix flake update rex`
     # moves to the newest. Not following our nixpkgs: it only uses nixpkgs for
@@ -120,6 +138,12 @@
         ./nixos/modules/cachyos-kernel.nix
         inputs.chaotic.nixosModules.default
         inputs.catppuccin.nixosModules.catppuccin
+        ./nixos/modules/flatpak.nix
+        ./nixos/modules/ssh-access.nix
+        ./nixos/modules/openrgb.nix
+        ./nixos/modules/streamdeck.nix
+        ./nixos/modules/openrazer.nix
+        ./nixos/modules/fan-control.nix
         ./nixos/modules/nix-cache-client.nix
         ./nixos/hosts/razer-blade.nix
         home-manager.nixosModules.home-manager
@@ -162,6 +186,12 @@
         ./nixos/modules/fail2ban.nix
         ./nixos/modules/cachyos.nix
         inputs.catppuccin.nixosModules.catppuccin
+        ./nixos/modules/flatpak.nix
+        ./nixos/modules/ssh-access.nix
+        ./nixos/modules/openrgb.nix
+        ./nixos/modules/streamdeck.nix
+        ./nixos/modules/openrazer.nix
+        ./nixos/modules/fan-control.nix
         ./nixos/modules/nix-cache-client.nix
         ./nixos/hosts/hobbynix.nix
         home-manager.nixosModules.home-manager
@@ -222,7 +252,7 @@
       ];
     };
 
-    # mainrig configuration (Hyprland) — main dev + gaming desktop
+    # mainrig configuration (COSMIC) — main dev + gaming desktop
     nixosConfigurations.mainrig = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
@@ -243,8 +273,24 @@
         ./nixos/modules/desktop-common.nix
         ./nixos/modules/nvidia.nix
         ./nixos/modules/gaming.nix
-        ./nixos/modules/hyprland.nix
+        ./nixos/modules/cosmic.nix
         ./nixos/modules/tailscale.nix
+        ./nixos/modules/cachyos-kernel.nix
+        inputs.chaotic.nixosModules.default
+        inputs.lanzaboote.nixosModules.lanzaboote
+        ./nixos/modules/cachyos.nix
+        ./nixos/modules/secureboot.nix
+        inputs.lamco-rdp-server.nixosModules.default
+        ./nixos/modules/lamco-rdp.nix
+        inputs.catppuccin.nixosModules.catppuccin
+        ./nixos/modules/flatpak.nix
+        ./nixos/modules/ssh-access.nix
+        ./nixos/modules/openrgb.nix
+        ./nixos/modules/streamdeck.nix
+        ./nixos/modules/openrazer.nix
+        ./nixos/modules/fan-control.nix
+        ./nixos/modules/nix-cache-client.nix
+        ./nixos/modules/productivity-suite.nix
         ./nixos/hosts/mainrig.nix
         home-manager.nixosModules.home-manager
         {
@@ -253,6 +299,7 @@
           home-manager.backupFileExtension = "backup";
           home-manager.users.cchharris = import ./home/mainrig.nix;
           home-manager.extraSpecialArgs = { inherit inputs; };
+          home-manager.sharedModules = [ inputs.catppuccin.homeModules.catppuccin ];
         }
       ];
     };

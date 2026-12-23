@@ -12,27 +12,17 @@
   # and the panel has no DPCD AUX brightness (DPCD 0x702 = 0x85).
   boot.kernelParams = [ "acpi_backlight=nvidia_wmi_ec" ];
 
-  # A laptop joins untrusted networks: no password logins over SSH.
-  services.openssh.settings = {
-    PermitRootLogin = "no";
-    PasswordAuthentication = false;
-    KbdInteractiveAuthentication = false;
-  };
-
-  # One dedicated key per client machine, generated inside 1Password
-  # ("SSH - <host>", Personal vault) so each can be revoked on its own.
-  users.users.cchharris.openssh.authorizedKeys.keys = [
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE3BMqXSKAqbTD6RkRxSf69hOvIde5aLuTSbncqlWBjj" # chris-home-desk
-  ];
-
   # Enable all features for this machine
   cchharris.nixos = {
+    # A laptop joins untrusted networks: no password logins over SSH.
+    sshAccess = {
+      enable = true;
+      clients = [ "mainrig" ];
+      keysOnly = true;
+    };
     # Use the NAS's Nix cache (nix-cache.nix on the nas host). Falls back to
     # cache.nixos.org if it is unreachable (e.g. away from home).
-    nixCacheClient = {
-      enable = true;
-      publicKey = "nas.home:eM8MwxmFJwDMTB47j/5R7XAf8Vgg+HceUvVFlxNqWWs=";
-    };
+    nixCacheClient.enable = true;
     nvidia = {
       enable = true;
       openDrivers = true;  # Open drivers for newer GPU
