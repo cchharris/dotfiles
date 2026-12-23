@@ -25,6 +25,7 @@ in {
       "Razer Basilisk V3 Pro 35K (Wired)"
       "Razer Basilisk V3 Pro 35K (Wireless)"
       "Razer Goliathus Extended"
+      "HID LampArray Device" # generic, and picks up the Basilisk too
     ];
 
     # openrazer's udev rules set GROUP="openrazer" on Razer USB devices but don't

@@ -81,7 +81,8 @@ in {
         connector. COSMIC saves a layout per set of connector names, so a dock
         that renumbers its outputs looks like new monitors and falls back to
         defaults. Applied at boot when changed here; tweaks made in Settings
-        are kept until then. See home/mainrig.nix.
+        are kept until then, except that a monitor declared on is turned back
+        on at boot. See home/mainrig.nix.
       '';
     };
 
@@ -156,10 +157,13 @@ in {
     home.activation.cosmicOutputs = lib.mkIf (cfg.displayLayouts != [ ])
       (lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         stamp="${config.xdg.stateHome}/cosmic-dotfiles/outputs.ron"
-        if ! cmp -s ${declaredOutputs} "$stamp" 2>/dev/null; then
-          if ${pkgs.procps}/bin/pgrep -u "$(id -u)" cosmic-comp >/dev/null; then
-            echo "COSMIC is running: display layouts will be applied at the next boot"
-          elif run ${pkgs.python3}/bin/python3 ${../cosmic/merge-outputs.py} ${declaredOutputs} \
+        if ${pkgs.procps}/bin/pgrep -u "$(id -u)" cosmic-comp >/dev/null; then
+          echo "COSMIC is running: display layouts will be checked at the next boot"
+        elif cmp -s ${declaredOutputs} "$stamp" 2>/dev/null; then
+          run ${pkgs.python3}/bin/python3 ${../cosmic/merge-outputs.py} --repair ${declaredOutputs} \
+            "${config.xdg.stateHome}/cosmic-comp/outputs.ron" || true
+        else
+          if run ${pkgs.python3}/bin/python3 ${../cosmic/merge-outputs.py} ${declaredOutputs} \
               "${config.xdg.stateHome}/cosmic-comp/outputs.ron"; then
             run mkdir -p "$(dirname "$stamp")"
             run install -m 644 ${declaredOutputs} "$stamp"
