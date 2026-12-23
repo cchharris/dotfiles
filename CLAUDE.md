@@ -138,6 +138,7 @@ Each module defines a `cchharris.nixos.<name>.enable` option (mkEnableOption pat
 Each module defines a `cchharris.home.<name>.enable` option:
 - `shell.nix` — zsh + starship prompt + CLI tools (eza, bat, fd, fzf, claude-code, pi, zoxide, direnv); 1Password SSH agent socket
 - `editor.nix` — Neovim with Nix-managed LSP servers and formatters; deploys `dot_config/nvim` via `xdg.configFile`
+- `zed.nix` — Zed editor with the Darkfiber theme, next to Neovim (razer-blade, hobbynix, mainrig)
 - `terminal.nix` — Ghostty config
 - `git.nix` — git config, delta pager
 - `hyprland.nix` — Hyprland user config (keybindings, NVIDIA env vars, wofi, screenshot tools)
