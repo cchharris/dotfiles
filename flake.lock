@@ -813,15 +813,16 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1797917894,
-        "narHash": "sha256-TNGnYCtZbfDDBXQteP1mUiWKoVKTEtTOqsITiEXOQCw=",
-        "ref": "refs/heads/main",
-        "rev": "72c1b4e490280778a929df44980ab4dd6727a5b6",
-        "revCount": 140,
+        "lastModified": 1798004761,
+        "narHash": "sha256-x0J3H/Tq7ote5pHSqB+RqgV/AiNr2I7j1fqas1IIQrQ=",
+        "ref": "fix/gangway-start",
+        "rev": "ba57ceb905fbcb3a225fdd6c2b341ccd04051fdb",
+        "revCount": 141,
         "type": "git",
         "url": "file:///home/cchharris/Repos/bosun"
       },
       "original": {
+        "ref": "fix/gangway-start",
         "type": "git",
         "url": "file:///home/cchharris/Repos/bosun"
       }
