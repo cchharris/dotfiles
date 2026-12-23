@@ -43,6 +43,12 @@
       url = "github:Itszuvalex/darkfiber";
       flake = false;
     };
+    # My productivity suite, from the local checkout: the repo is private. Only
+    # mainrig uses it (nixos/modules/productivity-suite.nix).
+    productivity-suite = {
+      url = "git+file:///home/cchharris/Repos/bosun";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # Secure Boot for systemd-boot (nixos/modules/secureboot.nix). Pinned to a
     # release tag: lanzaboote's main branch moves its options around.
     lanzaboote = {
@@ -284,6 +290,7 @@
         ./nixos/modules/openrazer.nix
         ./nixos/modules/fan-control.nix
         ./nixos/modules/nix-cache-client.nix
+        ./nixos/modules/productivity-suite.nix
         ./nixos/hosts/mainrig.nix
         home-manager.nixosModules.home-manager
         {
