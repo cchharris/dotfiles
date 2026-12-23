@@ -113,10 +113,26 @@ in {
     systemd.tmpfiles.rules = [
       # L+ replaces an existing link, so these follow store path changes. Plain L
       # leaves the old link, which dangles once that store path is garbage-collected
-      "L+ /bin/bash - - - - ${pkgs.bash}/bin/bash"
+      # (/bin is a link to /usr/bin)
+      "L+ /usr/bin/bash - - - - ${pkgs.bash}/bin/bash"
       # NSLGameScanner.service hardcodes /usr/bin/python3 which doesn't exist on NixOS
       "L+ /usr/bin/python3 - - - - ${nsl-python}/bin/python3"
     ] ++ map (dir: "d ${dir} 0755 cchharris users -") cfg.libraryDirs;
+
+    # nixpkgs now makes /bin a link to /usr/bin. Its switch-over only expects sh in the
+    # old /bin directory: our bash link there made it fail and leave /.bin.tmp behind,
+    # and then every later activation failed too. Clear both first. Drop this once
+    # razer-blade, hobbynix and mainrig have all switched to nixpkgs 2026-12-16 or newer.
+    system.activationScripts.usrMergeCleanup = ''
+      if [ ! -L /bin ]; then
+        rm -f /bin/bash
+      fi
+      if [ -d /.bin.tmp ] && [ ! -L /.bin.tmp ]; then
+        rm -f /.bin.tmp/bash /.bin.tmp/bin /.bin.tmp/sh
+        rmdir /.bin.tmp
+      fi
+    '';
+    system.activationScripts.binsh.deps = [ "usrMergeCleanup" ];
 
     # bwrap 0.11.x refuses to run when it inherits ambient capabilities from
     # Hyprland's CAP_SYS_NICE security wrapper. Override only the steam FHS
