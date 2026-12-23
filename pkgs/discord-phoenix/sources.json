@@ -1,0 +1,9 @@
+{
+  "stable": {
+    "x86_64-linux": {
+      "version": "2.0.102170",
+      "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.102170/full.distro",
+      "hash": "sha256:deaa23ebb9bb86e46d3d02751051ce7ac01cc5a94f564ff36e528914309ffeef"
+    }
+  }
+}
