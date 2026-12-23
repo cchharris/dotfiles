@@ -121,7 +121,7 @@ in
   boot.zfs.requestEncryptionCredentials = false;
 
   # Login shell for cchharris; the shell/nvim config comes from home-manager
-  # (home/nas.nix). The `update` alias uses `nixos-rebuild boot`, `hm` uses `switch`.
+  # (home/nas.nix). The `update` alias uses `nh os boot`, `hm` uses `switch`.
   programs.zsh.enable = true;
   users.users.cchharris.shell = pkgs.zsh;
 
