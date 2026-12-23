@@ -46,8 +46,7 @@
     # My productivity suite, from the local checkout: the repo is private. Only
     # mainrig uses it (nixos/modules/productivity-suite.nix).
     productivity-suite = {
-      # Local branch with two gangway startup fixes. Drop ?ref once main has them.
-      url = "git+file:///home/cchharris/Repos/bosun?ref=fix/gangway-start";
+      url = "git+file:///home/cchharris/Repos/bosun";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # Secure Boot for systemd-boot (nixos/modules/secureboot.nix). Pinned to a
