@@ -50,6 +50,7 @@ in
       nasIdentity = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE3BMqXSKAqbTD6RkRxSf69hOvIde5aLuTSbncqlWBjj";
     };
     cosmic.enable = true;
+    cosmic.hostConfig = "mainrig";
     cosmic.displayLayouts =
       [ [ main ] ]
       ++ map (d: [ d main ]) dellPorts

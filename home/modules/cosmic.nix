@@ -5,9 +5,12 @@
 # place. Symlinking them from the Nix store would make them read-only, so this
 # module copies the repo's copies (home/cosmic/config) into place instead.
 #
+# home/cosmic/config is shared by every COSMIC machine. A machine with
+# `cosmic.hostConfig = "<name>"` also gets home/cosmic/<name>, which wins.
+#
 # Workflow: tune COSMIC in its Settings app, run `cosmic-capture` to copy every
-# setting that differs from the shipped defaults into the repo, review the
-# `git diff`, commit.
+# setting that differs from the repo into it (into the machine's own folder if it
+# has one), review the `git diff`, commit.
 #
 # Activation only writes a key when its repo copy changed since the last
 # activation (tracked in ~/.local/state/cosmic-dotfiles), so a rebuild doesn't
@@ -16,7 +19,12 @@
 
 let
   cfg = config.cchharris.home.cosmic;
-  repoConfig = ../cosmic/config;
+  repoConfig =
+    if cfg.hostConfig == null then ../cosmic/config
+    else pkgs.runCommand "cosmic-config-${cfg.hostConfig}" { } ''
+      cp -r --no-preserve=mode ${../cosmic/config} $out
+      cp -r --no-preserve=mode ${../cosmic + "/${cfg.hostConfig}"}/. $out/
+    '';
 
   bool = b: if b then "r#true" else "r#false";
   ronLayout = outputs: ''
@@ -47,7 +55,8 @@ let
     set -euo pipefail
     live="''${XDG_CONFIG_HOME:-$HOME/.config}/cosmic"
     defaults=/run/current-system/sw/share/cosmic
-    repo="''${1:-$HOME/dotfiles/home/cosmic/config}"
+    shared="$HOME/dotfiles/home/cosmic/config"
+    repo="''${1:-$HOME/dotfiles/home/cosmic/${if cfg.hostConfig == null then "config" else cfg.hostConfig}}"
 
     cd "$live"
     count=0
@@ -57,10 +66,11 @@ let
         # Generated from the *.Builder settings; capturing the Builder is enough
         com.system76.CosmicTheme.Dark/*|com.system76.CosmicTheme.Light/*) continue ;;
       esac
-      if [ -f "$defaults/$f" ] && cmp -s "$f" "$defaults/$f"; then
-        continue
-      fi
-      if ! cmp -s "$f" "$repo/$f" 2>/dev/null; then
+      # What this machine would get now: its own copy, the shared one, or the default
+      now="$repo/$f"
+      [ -f "$now" ] || now="$shared/$f"
+      [ -f "$now" ] || now="$defaults/$f"
+      if ! cmp -s "$f" "$now" 2>/dev/null; then
         mkdir -p "$repo/$(dirname "$f")"
         cp "$f" "$repo/$f"
         echo "captured $f"
@@ -72,6 +82,13 @@ let
 in {
   options.cchharris.home.cosmic = {
     enable = lib.mkEnableOption "COSMIC desktop user settings";
+
+    hostConfig = lib.mkOption {
+      type = lib.types.nullOr lib.types.str;
+      default = null;
+      example = "mainrig";
+      description = "Folder in home/cosmic with this machine's own settings, on top of the shared ones.";
+    };
 
     displayLayouts = lib.mkOption {
       type = lib.types.listOf (lib.types.listOf lib.types.attrs);
