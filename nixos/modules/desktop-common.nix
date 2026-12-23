@@ -122,6 +122,7 @@ in {
       discord
       bluez-tools  # bt-device/bt-adapter required by HyprPanel bluetooth menu
       libva-utils  # provides vainfo for diagnosing VA-API / hardware decode issues
+      bubblewrap  # bwrap: run a command in a sandbox (own view of files, network and processes)
 
       gimp
 
