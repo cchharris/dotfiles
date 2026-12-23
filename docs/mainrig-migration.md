@@ -9,7 +9,7 @@ Moved from Windows to a NixOS + Windows 11 dual boot on 2026-12-21/22. ASUS TUF 
 - [ ] Restore .gnupg, .kube and .talos from the NAS backup, fix permissions; then `talosctl --context homelab version`, `kubectl get nodes`
 - [ ] Restore anything else wanted from the backup (list below)
 - [ ] razer-blade has `~/mainrig-990pro-backup-2026-12-21` (copied off the 990 PRO before the wipe): move it to the NAS, don't delete it
-- [ ] Land `feat/nvim-darkfiber` on `main` (`main` is merged in), then update nixpkgs. After that, delete the Discord 1.0.171 overlay in `desktop-common.nix`
+- [ ] Land `feat/nvim-darkfiber` on `main` (`main` is merged in)
 - [ ] Windows: check Vanguard with Secure Boot on, then BitLocker on, key to 1Password
 - [ ] Watch the Dell U2722D (see "Monitors and the dock")
 
