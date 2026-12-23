@@ -120,6 +120,9 @@ in {
       (callPackage ../../pkgs/herdr-app.nix {})  # Herdr desktop app; its herdr-core comes from home/modules/shell.nix
       google-chrome  # needed for the "Claude in Chrome" extension — Edge doesn't support it
       discord
+      # Discord's new Rust client, beside the old one: Discord can't install it itself,
+      # because its updater is off in the Nix package. Needs Nitro (early access).
+      (pkgs.discord-phoenix or (callPackage ../../pkgs/discord-phoenix/package.nix {}))
       bluez-tools  # bt-device/bt-adapter required by HyprPanel bluetooth menu
       libva-utils  # provides vainfo for diagnosing VA-API / hardware decode issues
 
