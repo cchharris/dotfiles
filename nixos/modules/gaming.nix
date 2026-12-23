@@ -183,6 +183,7 @@ in {
 
     environment.systemPackages = with pkgs; [
       protonup-qt
+      prismlauncher  # Minecraft: modpacks, and test instances for my mods
       nonSteamLaunchers
       gamescope
       # WoW addon manager (CurseForge, Wago, WoWInterface, GitHub). Point it at

@@ -34,14 +34,14 @@ sudo nixos-rebuild switch --flake ~/dotfiles#hobbynix
 sudo nixos-rebuild switch --flake ~/dotfiles#mainrig
 ```
 
-**nas** (run on that machine; the `hm` alias is `nixos-rebuild switch --flake ~/dotfiles#$(hostname)`):
+**nas** (run on that machine; the `hm` alias is `nh os switch --ask ~/dotfiles`, which does the same after showing the package changes):
 ```bash
 sudo nixos-rebuild switch --flake ~/dotfiles#nas
 ```
 
-**Home Manager only** (no sudo, faster iteration; on NixOS this is the `hm` alias which runs `nixos-rebuild`):
+**Home Manager only** (no sudo, faster iteration; on NixOS this is the `hm` alias, which rebuilds the system with `nh`):
 ```bash
-# On NixOS hosts (razer-blade, hobbynix) — hm alias does this:
+# On NixOS hosts, what the hm alias does, without its diff and prompt:
 sudo nixos-rebuild switch --flake ~/dotfiles#$(hostname)
 
 # Standalone non-NixOS Linux — requires --impure (nixGL uses builtins.currentTime):
@@ -99,7 +99,7 @@ This is a multi-platform dotfiles repo using Nix (NixOS + nix-darwin + Home Mana
 Each module defines a `cchharris.nixos.<name>.enable` option (mkEnableOption pattern). Modules are composed in `nixos/hosts/<hostname>.nix` and wired in `flake.nix`:
 - `defaults.nix` — locale, networking, base system packages, user account
 - `nvidia.nix` — NVIDIA GPU drivers (supports Optimus for razer-blade, standalone for hobbynix)
-- `gaming.nix` — Steam + Proton, WowUp-CF; `forceNvidia` keeps Steam off an iGPU, `libraryDirs` hands game drives to the user; includes the `nonSteamLaunchers` custom derivation (see below)
+- `gaming.nix` — Steam + Proton, WowUp-CF, Prism Launcher; `forceNvidia` keeps Steam off an iGPU, `libraryDirs` hands game drives to the user; includes the `nonSteamLaunchers` custom derivation (see below)
 - `hyprland.nix` — Hyprland WM, SDDM login (Catlogin theme, fetched pinned from GitHub), xdg-portal, hyprlock PAM
 - `gnome.nix` — GNOME (kept for reference; not used by any active host)
 - `cosmic.nix` — COSMIC desktop as a second session next to Hyprland, and the SDDM default (razer-blade), or the only session (mainrig); turns off system76-power (conflicts with TLP) and system76-scheduler (conflicts with ananicy + scx)
@@ -136,8 +136,8 @@ Each module defines a `cchharris.nixos.<name>.enable` option (mkEnableOption pat
 ### Home Manager modules (`home/modules/`)
 
 Each module defines a `cchharris.home.<name>.enable` option:
-- `shell.nix` — zsh + starship prompt + CLI tools (eza, bat, fd, fzf, claude-code, pi, zoxide, direnv); 1Password SSH agent socket
-- `editor.nix` — Neovim with Nix-managed LSP servers and formatters; deploys `dot_config/nvim` via `xdg.configFile`
+- `shell.nix` — zsh + starship prompt + CLI tools (eza, bat, fd, fzf, jq, yq, nh, claude-code, pi, zoxide, direnv); 1Password SSH agent socket
+- `editor.nix` — Neovim with Nix-managed LSP servers and formatters, and Yazi; deploys `dot_config/nvim` via `xdg.configFile`
 - `zed.nix` — Zed editor with the Darkfiber theme, next to Neovim (razer-blade, hobbynix, mainrig)
 - `terminal.nix` — Ghostty config
 - `git.nix` — git config, delta pager
