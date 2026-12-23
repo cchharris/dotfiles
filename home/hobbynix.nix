@@ -37,6 +37,10 @@
     darkfiber.enable = true;     # everything else, matching Neovim
   };
 
+  # Keep GTK 4 apps on the same theme as GTK 3. Home Manager stopped doing that by
+  # default from stateVersion 26.05, and warns while an older one leaves it unset.
+  gtk.gtk4.theme = config.gtk.theme;
+
   # Discord
   programs.discord.enable = true;
 

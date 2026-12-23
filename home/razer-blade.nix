@@ -57,7 +57,7 @@
   # Google Antigravity: agent-first editor (VS Code-based). Google AI Pro (via Google
   # Fi) is usable here; Gemini CLI refused that account's login and points to Antigravity.
   # antigravity-cli is its terminal agent (`agy`), on the same sign-in.
-  home.packages = [ pkgs.antigravity pkgs.antigravity-cli ];
+  home.packages = [ pkgs.antigravity-ide pkgs.antigravity-cli ];
 
   # Kanshi monitor profiles — applied automatically on connector hotplug.
   # eDP-2 is the Intel-driven internal panel (2560x1440, scale 1.6 = 1600x900 logical).
