@@ -4,6 +4,7 @@
 
 let
   cfg = config.cchharris.nixos.cosmic;
+  home = config.home-manager.users.cchharris.cchharris.home.cosmic or { };
 in {
   options.cchharris.nixos.cosmic = {
     enable = lib.mkEnableOption "COSMIC desktop environment";
@@ -25,6 +26,21 @@ in {
     services.desktopManager.cosmic.enable = true;
     services.displayManager.cosmic-greeter.enable =
       lib.mkDefault (!config.services.displayManager.sddm.enable);
+
+    # The login screen keeps display layouts of its own. Without these it turns on
+    # every output, and exits to a black screen when a dock can't drive them all.
+    systemd.services.cosmic-greeter-displays = lib.mkIf
+      (config.services.displayManager.cosmic-greeter.enable && (home.displayLayouts or [ ]) != [ ]) {
+        description = "Display layouts for the COSMIC login screen";
+        wantedBy = [ "multi-user.target" ];
+        before = [ "greetd.service" ];
+        restartIfChanged = false;
+        serviceConfig = {
+          Type = "oneshot";
+          User = "cosmic-greeter";
+          ExecStart = "${pkgs.python3}/bin/python3 ${../../home/cosmic/merge-outputs.py} ${home.displayLayoutsFile} /var/lib/cosmic-greeter/.local/state/cosmic-comp/outputs.ron";
+        };
+      };
 
     # Preselect COSMIC at the SDDM login screen (Hyprland stays in the list)
     services.displayManager.defaultSession = lib.mkDefault "cosmic";

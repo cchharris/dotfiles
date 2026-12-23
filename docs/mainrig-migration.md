@@ -37,7 +37,7 @@ Boot Windows from the firmware menu (F8): systemd-boot can't list it, because it
 
 - Cabling: ASUS PG32UCDM on the 5080's HDMI and also on the Razer Thunderbolt 5 Dock (on purpose, for the MacBook). Dell U2722D on the dock only. The dock is on the motherboard's USB4 port (ASM4242), so its video comes from the 9950X iGPU.
 - The layout (ASUS 120 Hz, Dell at 150% on its right, the ASUS's dock output off) is declared in `home/mainrig.nix` for every connector set seen so far. COSMIC saves one layout per set of connector names and the dock renumbers its outputs (DP-4/5, DP-6/7), so a new number would start from defaults: add it there. It is applied at boot, only when changed.
-- Black screen after login: the dock came up with 2 of 4 DisplayPort lanes, and cosmic-comp quit with "Backend initialized without output". Workaround: plug the dock in at the login screen.
+- Dock plugged in at power-on: the firmware's connection sometimes breaks when Linux takes it over ("downstream port is locked", failed tunnels, 2 of 4 DisplayPort lanes): 3 of 4 starts after the firmware update, against 0 of 2 with the dock plugged in at the login screen. On 2026-12-22 that left the login screen without any output (cosmic-comp: "Backend initialized without output"). `usb4-dock.nix` now resets the link before the login screen when the log shows those errors (`journalctl -b -u usb4-dock-repair`; by hand: `sudo usb4-dock-repair --force`), and the login screen gets the declared layouts too. If it still fails, plug the dock in at the login screen.
 - The Dell went dark at times, in Windows too, but never with the MacBook on the same dock. During the drop on 2026-12-21 the kernel saw no hotplug and logged no error. Later that evening the ASM4242 firmware was updated from Windows (`200011.240722` -> `200111.250708`, ASUS PD-GX tool first, then ASM4242). No drop reported since.
 - Dell at low resolution: check `rx_speed` in `/sys/bus/thunderbolt/devices/0-1/`. At 10.0 Gb/s, power cycle the dock (USB-C and power unplugged). At 20.0 Gb/s, COSMIC remembered the wrong mode: `cosmic-randr mode DP-6 2560 1440 --refresh 59.951` (the connector is sometimes `DP-7`).
 - Fallback for the Dell: a direct cable from the 5080 to its other input.
@@ -52,7 +52,8 @@ Boot Windows from the firmware menu (F8): systemd-boot can't list it, because it
 - WoW addons: WowUp-CF, pointed at `.../NonSteamLaunchers/pfx/drive_c/Program Files (x86)/World of Warcraft`.
 - Kernel: linux-cachyos 7.4 since 2026-12-22. The last 7.3.7 system is generation 16 in the boot menu.
 - NZXT fan controller (`1e71:2020`): sometimes ignores the driver's detect command at boot. Reads of its hwmon files then hang and CoolerControl leaves the case fans at 25%. `fan-control.nix` repeats the command before CoolerControl starts; look for "NZXT fan controller answered" in `journalctl -b -u coolercontrold`.
-- OpenRGB finds the RAM, 5080, motherboard, NZXT controller, Razer mouse/mat/dock, ASUS monitor and Stream Deck. Not the Huntsman V3 Pro 8KHz (OpenRazer supports it) or the Kraken `1e71:300e`.
+- Lighting: OpenRazer/Polychromatic has the Huntsman V3 Pro 8KHz, Basilisk V3 Pro 35K and Goliathus. OpenRGB has the RAM, 5080, motherboard, NZXT controller, ASUS monitor and the dock, but only what is connected when it starts: `sudo systemctl restart openrgb` after plugging the dock in late. Neither supports the Seiren V3 Chroma's or the Kiyo V2's settings, or the Kraken `1e71:300e`; the microphone and camera themselves work.
+- Elgato: only the Stream Deck MK.2 (`streamdeck.nix`).
 - 1Password's SSH agent has to be switched on once in the app: it rejects the setting home-manager writes.
 
 ## Reinstalling

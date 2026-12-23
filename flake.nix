@@ -136,6 +136,8 @@
         ./nixos/modules/ssh-access.nix
         ./nixos/modules/openrgb.nix
         ./nixos/modules/streamdeck.nix
+        ./nixos/modules/openrazer.nix
+        ./nixos/modules/usb4-dock.nix
         ./nixos/modules/fan-control.nix
         ./nixos/modules/nix-cache-client.nix
         ./nixos/hosts/razer-blade.nix
@@ -183,6 +185,8 @@
         ./nixos/modules/ssh-access.nix
         ./nixos/modules/openrgb.nix
         ./nixos/modules/streamdeck.nix
+        ./nixos/modules/openrazer.nix
+        ./nixos/modules/usb4-dock.nix
         ./nixos/modules/fan-control.nix
         ./nixos/modules/nix-cache-client.nix
         ./nixos/hosts/hobbynix.nix
@@ -279,6 +283,8 @@
         ./nixos/modules/ssh-access.nix
         ./nixos/modules/openrgb.nix
         ./nixos/modules/streamdeck.nix
+        ./nixos/modules/openrazer.nix
+        ./nixos/modules/usb4-dock.nix
         ./nixos/modules/fan-control.nix
         ./nixos/modules/nix-cache-client.nix
         ./nixos/hosts/mainrig.nix
