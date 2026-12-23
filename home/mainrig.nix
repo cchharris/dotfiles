@@ -26,6 +26,7 @@ in
   imports = [
     ./modules/shell.nix
     ./modules/editor.nix
+    ./modules/zed.nix
     ./modules/terminal.nix
     ./modules/git.nix
     ./modules/k8s.nix
@@ -42,6 +43,7 @@ in
   cchharris.home = {
     shell.enable = true;
     editor.enable = true;
+    zed.enable = true;
     terminal.enable = true;
     git = {
       enable = true;
