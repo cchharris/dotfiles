@@ -75,6 +75,8 @@ in {
       eslint                        # JS/TS linter
       tflint                        # Terraform linter
       gnumake
+
+      yazi                          # File manager that yazi.nvim opens (<leader>-)
     ];
   };
 }
