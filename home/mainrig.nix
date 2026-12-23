@@ -38,7 +38,7 @@ in
   home.homeDirectory = "/home/cchharris";
   home.stateVersion = "26.05";
 
-  # Enable Hyprland modules instead of GNOME
+  # Enable COSMIC modules instead of GNOME
   cchharris.home = {
     shell.enable = true;
     editor.enable = true;
