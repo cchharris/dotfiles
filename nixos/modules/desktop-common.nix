@@ -11,26 +11,6 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
-    # Discord 1.0.171 as first packaged can't find its own modules and quits right
-    # after launch ("Cannot find module 'discord_desktop_core'", nixpkgs #587050).
-    # nixpkgs fixed it on 2026-12-02: this only touches that version, delete it once
-    # flake.lock is past that date.
-    nixpkgs.overlays = [
-      (final: prev: {
-        discord = if prev.discord.version != "1.0.171" then prev.discord else prev.discord.override {
-          unwrappedDiscord = prev.discord.unwrappedDiscord.overrideAttrs (old: {
-            nativeBuildInputs = old.nativeBuildInputs ++ [ final.jq ];
-            postInstall = (old.postInstall or "") + ''
-              app=$out/opt/Discord
-              jq --arg root "$app/modules" '. + { disableUpdater: true, localModulesRoot: $root }' \
-                "$app/resources/build_info.json" > build_info.json
-              install -m444 build_info.json "$app/resources/build_info.json"
-            '';
-          });
-        };
-      })
-    ];
-
     # Audio with PipeWire (shared by both GNOME and Hyprland)
     services.pulseaudio.enable = false;
     security.rtkit.enable = true;
