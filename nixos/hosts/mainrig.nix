@@ -30,7 +30,6 @@
     flatpak.enable = true;  # and COSMIC Store
     streamDeck.enable = true;  # OpenDeck from Flathub
     openrazer.enable = true;  # Huntsman, Basilisk and Goliathus; OpenRGB has the dock's lights
-    usb4Dock.enable = true;
     sshAccess = {
       enable = true;
       clients = [ "razer-blade" "hobbynix" ];
