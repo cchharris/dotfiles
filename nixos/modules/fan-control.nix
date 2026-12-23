@@ -44,15 +44,34 @@ in {
   options.cchharris.nixos.fanControl = {
     enable = lib.mkEnableOption "fan and pump control with CoolerControl";
     nzxtCommandDelay = lib.mkEnableOption ''
-      a patched driver for the NZXT RGB & Fan Controller that spaces out its commands,
-      for when one fan ignores its curve (pkgs/nzxt-smart2-delay)'';
+      a pause between speed commands to the NZXT RGB & Fan Controller, for when a
+      fan ignores its curve'';
   };
 
   config = lib.mkIf cfg.enable {
     programs.coolercontrol.enable = true;
 
-    boot.extraModulePackages = lib.mkIf cfg.nzxtCommandDelay [
-      (config.boot.kernelPackages.callPackage ../../pkgs/nzxt-smart2-delay { })
+    # The controller (1e71:2020) loses commands that arrive too close together, and
+    # CoolerControl sets all fans at once, so one of them kept its old speed.
+    # liquidctl writes them straight to the device, past the kernel driver. Measured
+    # on 2026-12-22: 60 ms apart still lost some, 120 ms and up lost none.
+    nixpkgs.overlays = lib.mkIf cfg.nzxtCommandDelay [
+      (_: prev: {
+        coolercontrol = prev.coolercontrol // {
+          coolercontrold = prev.coolercontrol.coolercontrold.overrideAttrs {
+            pythonPath = [
+              (prev.liquidctl.overridePythonAttrs (old: {
+                postPatch = (old.postPatch or "") + ''
+                  sed -i '/def _write_fixed_duty(self, cid, duty):/a\        time.sleep(0.15)' \
+                    liquidctl/driver/smart_device.py
+                  sed -i '0,/^import /s//import time\nimport /' liquidctl/driver/smart_device.py
+                  test "$(grep -c 'time.sleep(0.15)' liquidctl/driver/smart_device.py)" -ge 2
+                '';
+              }))
+            ];
+          };
+        };
+      })
     ];
 
     systemd.services = lib.mkMerge [
