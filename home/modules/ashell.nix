@@ -40,7 +40,9 @@ let
   runNixpkgsUpdate = pkgs.writeShellScript "run-nixpkgs-update" ''
     ghostty -e bash -c '
       cd ~/dotfiles
-      nix flake update
+      # Every input but productivity-suite: its checkout is only on mainrig, and
+      # one input that cannot be fetched fails the whole update
+      nix flake update $(${pkgs.jq}/bin/jq -r "(.nodes.root.inputs | keys) - [\"productivity-suite\"] | .[]" flake.lock)
       sudo nixos-rebuild boot --flake .#razer-blade
       echo "Done — reboot to apply. Press enter to exit"
       read

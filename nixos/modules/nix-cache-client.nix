@@ -17,7 +17,7 @@ in {
 
     publicKey = lib.mkOption {
       type = lib.types.str;
-      example = "nas.home:AbC...=";
+      default = "nas.home:eM8MwxmFJwDMTB47j/5R7XAf8Vgg+HceUvVFlxNqWWs=";
       description = "The cache's signing public key: curl <url>/pubkey";
     };
   };

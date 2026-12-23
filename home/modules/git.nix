@@ -215,6 +215,24 @@ in {
         settings.gpg.ssh.allowedSignersFile = lib.mkIf cfg.signing.enable
           "${config.xdg.configHome}/git/allowed_signers";
 
+        # Commit and push as whichever account owns the remote, so a fresh clone of
+        # an Itszuvalex repo never commits as cchharris. A repo's own config still wins.
+        includes = map (url: {
+          condition = "hasconfig:remote.*.url:${url}";
+          contents = {
+            user = {
+              name = "Itszuvalex";
+              email = "itszuvalex@gmail.com";
+            };
+            credential."https://github.com".username = "Itszuvalex";
+          };
+        }) [
+          "https://github.com/Itszuvalex/**"
+          "git@github.com:Itszuvalex/**"
+          "https://gitlab.com/Itszuvalex/**"
+          "git@gitlab.com:Itszuvalex/**"
+        ];
+
         ignores = [
           ".DS_Store"
           "*.swp"
