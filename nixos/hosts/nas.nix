@@ -174,6 +174,11 @@ in
           "read only" = "no";
           "guest ok" = "no";
           "valid users" = "cchharris";
+          # While the vault is locked, /tank/vault is a bare directory on the
+          # unencrypted pool: refuse connections then, so no client (mainrig's
+          # automount) writes there.
+          "root preexec" = "${pkgs.util-linux}/bin/mountpoint -q /tank/vault";
+          "root preexec close" = "yes";
         };
       };
     };
