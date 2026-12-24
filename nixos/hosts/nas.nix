@@ -174,6 +174,11 @@ in
           "read only" = "no";
           "guest ok" = "no";
           "valid users" = "cchharris";
+          # While the vault is locked, /tank/vault is a bare directory on the
+          # unencrypted pool: refuse connections then, so no client (mainrig's
+          # automount) writes there.
+          "root preexec" = "${pkgs.util-linux}/bin/mountpoint -q /tank/vault";
+          "root preexec close" = "yes";
         };
       };
     };
@@ -183,7 +188,16 @@ in
       webService.enable = true;
     };
 
-    vaultDownloader.enable = true;  # aria2 + AriaNg into tank/vault; runs only while the vault is unlocked (tailscale0 only)
+    vaultDownloader = {
+      enable = true;  # aria2 + AriaNg into tank/vault; runs only while the vault is unlocked (tailscale0 only)
+      service.enable = true;  # vault-dl: link API for pasted links (tailscale0 only)
+      # Downloads only through the VPN: aria2 and Mega don't start until its config
+      # and credentials are in /var/lib/vault-dl/vpn (see vault-downloader.nix).
+      vpn = {
+        enable = true;
+        externalInterface = "br0";
+      };
+    };
   };
 
   # Force-reboot if the kernel hangs (no monitor/keyboard on this box to

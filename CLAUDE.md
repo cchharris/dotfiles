@@ -112,6 +112,7 @@ Each module defines a `cchharris.nixos.<name>.enable` option (mkEnableOption pat
 - `openrgb.nix` — RGB lighting for the case, RAM and Razer devices with OpenRGB (mainrig; ready for hobbynix)
 - `openrazer.nix` — Razer keyboards, mice and mats with OpenRazer + Polychromatic (mainrig; razer-blade through `razer.nix`); keeps OpenRGB off them
 - `streamdeck.nix` — Elgato Stream Deck with OpenDeck from Flathub; keeps OpenRGB off the deck (mainrig)
+- `vault-downloader.nix` — aria2 + AriaNg into the vault, the `vault-dl` link API (`vault-dl.py`), and an OpenVPN-only network namespace for the downloads (nas)
 - `productivity-suite.nix` — my productivity suite (bosun, hawser, gangway, lookout, berth), built from the checkout in `~/Repos/bosun`, so only hosts that have it can use it (mainrig). Without the checkout a bare `nix flake update` fails: name the inputs to update
 - `fan-control.nix` — CoolerControl daemon + GUI for fans and pumps (mainrig, hobbynix); curves are set in the GUI and kept in `/etc/coolercontrol`, not in the repo
 - `flatpak.nix` — Flatpak with Flathub (`apps` lists what to install), plus COSMIC Store on COSMIC hosts (mainrig)
