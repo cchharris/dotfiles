@@ -68,6 +68,29 @@ in
     darkfiber.enable = true;     # everything else, matching Neovim
   };
 
+  # X11 apps get native pixels here (COSMIC's descale_xwayland = fractional), but
+  # COSMIC doesn't set Xft.dpi, so they assume 1x. Steam drew its desktop toasts
+  # at 2x inside 1x-sized windows, cutting off their bottom-right part. 192 = 2x,
+  # the main monitor's scale. Xwayland is started with -terminate, so if it
+  # restarts, run `systemctl --user restart xwayland-dpi` (or log out and back in).
+  systemd.user.services.xwayland-dpi = {
+    Unit = {
+      Description = "Set Xft.dpi for XWayland apps";
+      After = [ "graphical-session.target" ];
+      PartOf = [ "graphical-session.target" ];
+    };
+    Service = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = "${pkgs.writeShellScript "xwayland-dpi" ''
+        echo 'Xft.dpi: 192' | ${pkgs.xrdb}/bin/xrdb -merge
+      ''}";
+      Restart = "on-failure";
+      RestartSec = 2;
+    };
+    Install.WantedBy = [ "graphical-session.target" ];
+  };
+
   # Discord comes from nixos/modules/desktop-common.nix. Not programs.discord: its
   # read-only settings.json gets replaced by the app, and the next activation
   # then stops on the leftover backup.
