@@ -37,7 +37,7 @@
     sshAccess = {
       enable = true;
       clients = [ "razer-blade" "hobbynix" ];
-      # TODO: keysOnly = true once a key login has worked
+      keysOnly = true;
     };
     secureboot.enable = true;  # lanzaboote; keys in /var/lib/sbctl (see nixos/modules/secureboot.nix)
   };
