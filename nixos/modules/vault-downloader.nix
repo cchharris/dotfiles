@@ -85,8 +85,7 @@ let
     : > "$out"
     n=0
     while IFS= read -r line || [ -n "$line" ]; do
-      line=''${line%$'
-'}
+      line=''${line%$'\r'}
       case "$line" in
         remote\ *)
           read -r _ host port proto _ <<< "$line"
@@ -96,9 +95,17 @@ let
             n=$((n + 1))
           done
           ;;
+        # Provider configs (ExpressVPN's included) are written for older OpenVPN:
+        # ns-cert-type is gone since 2.5, and route-method is Windows-only.
+        "ns-cert-type server"*) echo "remote-cert-tls server" >> "$out" ;;
+        route-method\ *) ;;
+        tls-groups\ *) has_groups=1; printf '%s\n' "$line" >> "$out" ;;
         *) printf '%s\n' "$line" >> "$out" ;;
       esac
     done < ${vpn.configFile}
+    # OpenSSL 3.5 adds a post-quantum key share that makes the TLS hello too big for
+    # some VPN servers: they never answer it and the handshake times out.
+    [ -n "''${has_groups:-}" ] || echo "tls-groups X25519:secp256r1:secp384r1" >> "$out"
     if [ "$n" = 0 ]; then
       echo "no VPN server address resolved from ${vpn.configFile}" >&2
       exit 1
@@ -112,23 +119,22 @@ let
 
   # OpenVPN --up: the DNS servers the VPN pushes become the namespace's resolv.conf.
   # Written in place: services bind-mount the file, and a rename would leave them
-  # with the old one.
+  # with the old one. OpenVPN runs it with no PATH, so shell builtins only; a
+  # failing --up script makes OpenVPN exit.
   vpnUp = pkgs.writeShellScript "vault-dl-vpn-up" ''
-    tmp=${runDir}/resolv.conf.new
-    : > "$tmp"
+    dns=""
     i=1
     while :; do
       eval "opt=\''${foreign_option_$i:-}"
       [ -z "$opt" ] && break
       case "$opt" in
-        "dhcp-option DNS "*) echo "nameserver ''${opt#dhcp-option DNS }" >> "$tmp" ;;
+        "dhcp-option DNS "*) dns="$dns"$'\n'"nameserver ''${opt#dhcp-option DNS }" ;;
       esac
       i=$((i + 1))
     done
     # Nothing pushed: a public resolver, reached through the tunnel.
-    [ -s "$tmp" ] || echo "nameserver 1.1.1.1" > "$tmp"
-    cat "$tmp" > ${resolvConf}
-    rm -f "$tmp"
+    [ -n "$dns" ] || dns="nameserver 1.1.1.1"
+    printf '%s\n' "''${dns#$'\n'}" > ${resolvConf}
   '';
   vpnDown = pkgs.writeShellScript "vault-dl-vpn-down" ''
     echo "nameserver 127.0.0.1" > ${resolvConf}
