@@ -4,7 +4,7 @@ Moved from Windows to a NixOS + Windows 11 dual boot on 2026-12-21/22. ASUS TUF 
 
 ## Still to do
 
-- [ ] SSH: test a key login from razer-blade, then `sshAccess.keysOnly = true`. Authorize mainrig's key ("SSH - chris-home-desk") on the NAS (`nixos/hosts/nas.nix`)
+- [ ] SSH: authorize mainrig's key ("SSH - chris-home-desk") on the NAS (`nixos/hosts/nas.nix`)
 - [ ] RDP (`lamco-rdp.nix`, Tailscale only): first connection, pick the screen and "Always allow" in COSMIC's dialog
 - [ ] Restore .gnupg, .kube and .talos from the NAS backup, fix permissions; then `talosctl --context homelab version`, `kubectl get nodes`
 - [ ] Restore anything else wanted from the backup (list below)
