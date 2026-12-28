@@ -134,7 +134,7 @@ in {
             background_color = if df.enable then "0x${lib.removePrefix "#" df.roles.bg}" else "0x2a2d3d";
           };
         } // lib.optionalAttrs cfg.nvidiaGbmBackend {
-          # GTX 1080 (Pascal) has hardware cursor issues under Wayland/Hyprland
+          # NVIDIA hardware cursors are unreliable under Wayland/Hyprland
           cursor = {
             no_hardware_cursors = true;
           };

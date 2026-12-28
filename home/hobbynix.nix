@@ -8,17 +8,16 @@
     ./modules/zed.nix
     ./modules/terminal.nix
     ./modules/git.nix
-    ./modules/hyprland.nix
-    ./modules/wayle.nix
-    ./modules/walker.nix
     ./modules/catppuccin.nix
+    ./modules/cosmic.nix
+    ./modules/darkfiber.nix
   ];
 
   home.username = "cchharris";
   home.homeDirectory = "/home/cchharris";
   home.stateVersion = "25.11";
 
-  # Enable Hyprland modules instead of GNOME
+  # Enable COSMIC modules instead of GNOME
   cchharris.home = {
     shell.enable = true;
     editor.enable = true;
@@ -28,13 +27,7 @@
       enable = true;
       nasIdentity = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBf0rftj3rBkAvJSi9KYpb2k2VViVhE5D1e/XtD/BhS6";
     };
-    hyprland = {
-      enable = true;
-      nvidiaEnvVars = true;
-      nvidiaGbmBackend = true;  # single GPU, no Optimus
-    };
-    wayle.enable = true;
-    walker.enable = true;
+    cosmic.enable = true;
     catppuccinTheme.enable = true; # GTK icons and cursors only
     darkfiber.enable = true;     # everything else, matching Neovim
   };
@@ -43,8 +36,9 @@
   # default from stateVersion 26.05, and warns while an older one leaves it unset.
   gtk.gtk4.theme = config.gtk.theme;
 
-  # Discord
-  programs.discord.enable = true;
+  # Discord comes from nixos/modules/desktop-common.nix. Not programs.discord: its
+  # read-only settings.json gets replaced by the app, and the next activation
+  # then stops on the leftover backup.
 
   # Zsh plugins (from current hobbynix config)
   programs.zsh = {

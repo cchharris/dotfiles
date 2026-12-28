@@ -12,19 +12,30 @@
     nixCacheClient.enable = true;
     nvidia = {
       enable = true;
-      openDrivers = false;  # Using proprietary drivers
+      openDrivers = true;  # RTX 3080 (Ampere): open kernel modules are NVIDIA's recommended default
       optimus.enable = false;  # Single NVIDIA GPU, no Optimus
-      # GTX 1080 (Pascal) dropped from 595.x+ drivers; needs legacy_580
-      package = pkgs.linuxPackages.nvidiaPackages.legacy_580;
     };
-    hyprland.enable = true;
+    cosmic.enable = true;  # COSMIC only, like mainrig; Hyprland is off
     tailscale.enable = true;
     xrdp.enable = true;
     fail2ban.enable = true;
     gaming.enable = true;
     cachyos.enable = true;
-    fanControl.enable = true;  # CoolerControl. Check on the machine that it sees the fans, then set curves
+    # CoolerControl. Case fans are on an NZXT Smart Device (V1, 1e71:1714, through
+    # liquidctl); the board's headers need nct6775, loaded below.
+    fanControl.enable = true;
+    openrgb.enable = true;  # ASUS Aura on the board
+    openrazer.enable = true;  # DeathAdder Elite and Huntsman
+    flatpak.enable = true;  # and COSMIC Store
+    sshAccess = {
+      enable = true;
+      clients = [ "razer-blade" "mainrig" ];
+    };
   };
+
+  # Nuvoton NCT6798D on the ROG STRIX B550-F GAMING WIFI II: the CPU and chassis
+  # fan headers. The driver reaches it through ASUS WMI, so no acpi_enforce_resources.
+  boot.kernelModules = [ "nct6775" ];
 
   # Bluetooth configuration
   hardware.bluetooth = {

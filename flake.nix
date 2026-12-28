@@ -158,7 +158,7 @@
       ];
     };
 
-    # hobbynix configuration (Hyprland)
+    # hobbynix configuration (COSMIC)
     nixosConfigurations.hobbynix = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
@@ -180,7 +180,7 @@
         ./nixos/modules/desktop-common.nix
         ./nixos/modules/nvidia.nix
         ./nixos/modules/gaming.nix
-        ./nixos/modules/hyprland.nix
+        ./nixos/modules/cosmic.nix
         ./nixos/modules/tailscale.nix
         ./nixos/modules/xrdp.nix
         ./nixos/modules/fail2ban.nix

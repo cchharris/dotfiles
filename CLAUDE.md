@@ -26,7 +26,7 @@ The NAS host (`nixos/hosts/nas.nix`) and several modules serve the Turing Pi Tal
 sudo nixos-rebuild switch --flake ~/dotfiles#razer-blade
 ```
 
-**hobbynix** (Hyprland desktop, run on that machine):
+**hobbynix** (COSMIC desktop, run on that machine):
 ```bash
 sudo nixos-rebuild switch --flake ~/dotfiles#hobbynix
 ```
@@ -86,7 +86,7 @@ This is a multi-platform dotfiles repo using Nix (NixOS + nix-darwin + Home Mana
 
 `flake.nix` defines these outputs:
 - `nixosConfigurations.razer-blade` — Razer Blade laptop (Hyprland + NVIDIA Optimus)
-- `nixosConfigurations.hobbynix` — desktop PC (Hyprland + GTX 1080, xrdp, fail2ban)
+- `nixosConfigurations.hobbynix` — desktop PC (ASUS ROG STRIX B550-F GAMING WIFI II, Ryzen 7 5700X, RTX 3080, 16GB; COSMIC, xrdp, fail2ban)
 - `nixosConfigurations.nas`: headless NAS at 192.168.1.20 (ZFS, Samba, LanCache, ncps Nix cache, exporters + Scrutiny). Home-manager gives it shell and nvim only. It supports the homelab cluster (see "Homelab coupling")
 - `nixosConfigurations.mainrig` — main desktop (ASUS TUF X870-PLUS WIFI, Ryzen 9 9950X, RTX 5080, 64GB; COSMIC, lanzaboote Secure Boot). Dual boot: NixOS on the Samsung 9100 Pro 1TB, games on the Samsung 990 Pro 4TB (`/mnt/games-primary`), both LUKS+btrfs with TPM unlock. Windows 11 is on the Force MP510 with its own ESP: never touch it from Linux, boot it from the firmware menu (F8)
   - Remaining steps, disks, Secure Boot, monitor and dock notes: `docs/mainrig-migration.md` and `scripts/mainrig-install.sh` (partition + install)
@@ -104,20 +104,20 @@ Each module defines a `cchharris.nixos.<name>.enable` option (mkEnableOption pat
 - `gaming.nix` — Steam + Proton, WowUp-CF, Prism Launcher; `forceNvidia` keeps Steam off an iGPU, `libraryDirs` hands game drives to the user; includes the `nonSteamLaunchers` custom derivation (see below)
 - `hyprland.nix` — Hyprland WM, SDDM login (Catlogin theme, fetched pinned from GitHub), xdg-portal, hyprlock PAM
 - `gnome.nix` — GNOME (kept for reference; not used by any active host)
-- `cosmic.nix` — COSMIC desktop as a second session next to Hyprland, and the SDDM default (razer-blade), or the only session (mainrig); turns off system76-power (conflicts with TLP) and system76-scheduler (conflicts with ananicy + scx)
+- `cosmic.nix` — COSMIC desktop as a second session next to Hyprland, and the SDDM default (razer-blade), or the only session (mainrig, hobbynix); turns off system76-power (conflicts with TLP) and system76-scheduler (conflicts with ananicy + scx)
 - `desktop-common.nix` — PipeWire, printing, Firefox, Edge, blueman, KDE Connect, 1Password
 - `razer.nix` — Razer-specific hardware config (openrazer, polychromatic)
 - `howdy.nix` — facial recognition (IR camera); configurable PAM services, certainty threshold, video device
 - `tailscale.nix` — Tailscale VPN (all NixOS hosts)
 - `xrdp.nix` — RDP server (hobbynix only); X11 only, so it can't show Hyprland or COSMIC
 - `lamco-rdp.nix` — RDP into the running COSMIC desktop over Tailscale only (mainrig; its license covers one host)
-- `openrgb.nix` — RGB lighting for the case, RAM and Razer devices with OpenRGB (mainrig; ready for hobbynix)
-- `openrazer.nix` — Razer keyboards, mice and mats with OpenRazer + Polychromatic (mainrig; razer-blade through `razer.nix`); keeps OpenRGB off them
+- `openrgb.nix` — RGB lighting for the case, RAM and Razer devices with OpenRGB (mainrig, hobbynix)
+- `openrazer.nix` — Razer keyboards, mice and mats with OpenRazer + Polychromatic (mainrig, hobbynix; razer-blade through `razer.nix`); keeps OpenRGB off them
 - `streamdeck.nix` — Elgato Stream Deck with OpenDeck from Flathub; keeps OpenRGB off the deck (mainrig)
 - `productivity-suite.nix` — my productivity suite (bosun, hawser, gangway, lookout, berth), built from the checkout in `~/Repos/bosun`, so only hosts that have it can use it (mainrig). Without the checkout a bare `nix flake update` fails: name the inputs to update
 - `fan-control.nix` — CoolerControl daemon + GUI for fans and pumps (mainrig, hobbynix); curves are set in the GUI and kept in `/etc/coolercontrol`, not in the repo
-- `flatpak.nix` — Flatpak with Flathub (`apps` lists what to install), plus COSMIC Store on COSMIC hosts (mainrig)
-- `ssh-access.nix` — which of my machines may SSH in, by name; one 1Password key per machine (razer-blade, mainrig; the nas still lists its own)
+- `flatpak.nix` — Flatpak with Flathub (`apps` lists what to install), plus COSMIC Store on COSMIC hosts (mainrig, hobbynix)
+- `ssh-access.nix` — which of my machines may SSH in, by name; one 1Password key per machine (razer-blade, mainrig, hobbynix; the nas still lists its own)
 - `fail2ban.nix` — intrusion prevention (hobbynix, nas)
 - `secureboot.nix` — Secure Boot through lanzaboote (mainrig)
 - `zfs.nix` — ZFS pool support: autoscrub, autotrim, encrypted datasets via passphrase-prompt (nas only)
