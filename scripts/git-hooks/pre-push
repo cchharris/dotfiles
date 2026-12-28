@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# pre-push guard for this public repo: refuses a push whose new commits add a line,
+# a file path, a commit message or a branch name that matches a private term list.
+#
+# The list stays outside the repo, because it names what must not be published:
+# ${XDG_CONFIG_HOME:-~/.config}/git/private-terms (or $DOTFILES_PRIVATE_TERMS).
+# One extended regex per line, matched case-insensitively; # starts a comment.
+# Without the list the push is refused.
+#
+# Matches are reported by commit and file only, never the matched text, so the
+# output is safe to paste or log. Turned on per checkout by home-manager
+# (home/modules/git.nix) and chezmoi (.chezmoiscripts/windows).
+set -euo pipefail
+
+remote="${1:-origin}"
+terms="${DOTFILES_PRIVATE_TERMS:-${XDG_CONFIG_HOME:-$HOME/.config}/git/private-terms}"
+
+if [ ! -r "$terms" ]; then
+  echo "pre-push: no private term list at $terms, so the push is refused." >&2
+  echo "  Copy it from another machine (one regex per line), or set DOTFILES_PRIVATE_TERMS." >&2
+  exit 1
+fi
+
+pats="$(mktemp)"
+trap 'rm -f "$pats"' EXIT
+grep -v -E '^[[:space:]]*(#|$)' "$terms" > "$pats" || true
+if [ ! -s "$pats" ]; then
+  echo "pre-push: $terms has no patterns, so the push is refused." >&2
+  exit 1
+fi
+
+matches() { grep -q -i -E -f "$pats"; }
+
+found=0
+report() {
+  echo "pre-push: $1" >&2
+  found=1
+}
+
+while read -r _ local_sha remote_ref remote_sha; do
+  case "$local_sha" in *[!0]*) ;; *) continue ;; esac # a deletion
+  if printf '%s\n' "$remote_ref" | matches; then
+    report "the branch or tag name ${remote_ref#refs/*/} matches the private list"
+  fi
+  case "$remote_sha" in
+    *[!0]*) commits="$(git rev-list "$remote_sha..$local_sha")" ;;
+    *) commits="$(git rev-list "$local_sha" --not --remotes)" ;; # a new branch
+  esac
+  for c in $commits; do
+    short="$(git rev-parse --short "$c")"
+    if git log -1 --format=%B "$c" | matches; then
+      report "commit $short: its message matches the private list"
+    fi
+    while IFS= read -r path; do
+      [ -n "$path" ] || continue
+      if printf '%s\n' "$path" | matches; then
+        report "commit $short: the path $path matches the private list"
+      fi
+      if git show --format= --no-renames --no-color -U0 "$c" -- "$path" |
+        grep -E '^\+' | grep -v -E '^\+\+\+ ' | matches; then
+        report "commit $short: a line added to $path matches the private list"
+      fi
+    done < <(git diff-tree --root --no-commit-id --name-only -r -m --no-renames "$c" | sort -u)
+  done
+done
+
+if [ "$found" = 1 ]; then
+  echo "pre-push: nothing was pushed. Rewrite the commits, or push with --no-verify only if the match is a false positive." >&2
+  exit 1
+fi

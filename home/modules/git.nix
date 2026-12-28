@@ -19,6 +19,14 @@ let
   personalGithubAlias = "github.com-personal";
 
   # nas access key routing (see cchharris.home.git.nasIdentity below).
+  # scripts/git-hooks, with their shebangs pointed at the store (see pushGuard).
+  dotfilesHooks = pkgs.runCommand "dotfiles-git-hooks" { nativeBuildInputs = [ pkgs.bash ]; } ''
+    mkdir -p $out
+    cp ${../../scripts/git-hooks/pre-push} $out/pre-push
+    chmod +x $out/pre-push
+    patchShebangs $out
+  '';
+
   nasPubkeyPath = lib.optionalString (cfg.nasIdentity != null) (toString (pkgs.writeText "nas-identity.pub" cfg.nasIdentity));
 in {
   options.cchharris.home.git = {
@@ -50,6 +58,17 @@ in {
         must manually add `Include ~/.ssh/conf.d/nix-managed.conf` as the
         first line of ~/.ssh/config (one-time, since that file is no longer
         nix-managed) - a home-manager activation check warns if it's missing.
+      '';
+    };
+
+    pushGuard = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = ''
+        Turn on the dotfiles checkout's pre-push guard (scripts/git-hooks/pre-push)
+        by pointing its core.hooksPath at the hooks in the store. The guard refuses
+        pushes that add anything from ~/.config/git/private-terms, a list kept on
+        each machine and in no repo. Nothing happens on machines without ~/dotfiles.
       '';
     };
 
@@ -278,5 +297,20 @@ in {
         git-crypt
       ];
     }
+
+    (lib.mkIf cfg.pushGuard {
+      # Every worktree of the checkout shares this setting, and the hooks live in
+      # the store, so branches made before the guard existed are covered too.
+      home.activation.dotfilesPushGuard = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        repo="$HOME/dotfiles"
+        if [ -e "$repo/.git" ]; then
+          run ${pkgs.git}/bin/git -C "$repo" config core.hooksPath ${dotfilesHooks}
+          if [ ! -r "${config.xdg.configHome}/git/private-terms" ]; then
+            echo "Warning: ${config.xdg.configHome}/git/private-terms is missing, so pushes from $repo are refused." >&2
+            echo "  Copy it from another machine (see $repo/scripts/git-hooks/pre-push)." >&2
+          fi
+        fi
+      '';
+    })
   ]);
 }

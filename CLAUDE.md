@@ -6,6 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 On Windows this repo is the chezmoi source directory at `~/.local/share/chezmoi/`. On Linux and macOS it's cloned to `~/dotfiles`. Chezmoi deploys files prefixed with `dot_` as dotfiles (e.g. `dot_config/` → `~/.config/`, `dot_zshrc` → `~/.zshrc`). `AppData/` and `private_Library/` hold Windows- and macOS-specific managed files. Repo-only files (flake, `nixos/`, `home/`, `pkgs/`, `scripts/`, this file) are listed in `.chezmoiignore.tmpl` so they aren't deployed into `~`. Patterns there match **target** paths (`.config`, not `dot_config`).
 
+This repo is public. `scripts/git-hooks/pre-push` refuses a push whose new commits add anything matching `~/.config/git/private-terms`, a list each machine keeps outside any repo; home-manager turns it on for `~/dotfiles` (`cchharris.home.git.pushGuard`) and chezmoi on Windows. Never bypass it with `--no-verify` unless the user confirms a false positive, and don't print the list's contents.
+
 `dot_claude/CLAUDE.md` is the user-level `~/.claude/CLAUDE.md`. It maps this repo and the homelab repo and how they couple. Chezmoi deploys it on Windows, and `cchharris.home.shell.claudeInstructions` deploys it through home-manager (turned off on the work configs). Nix flakes only see git-tracked files, so `git add` a new file before rebuilding.
 
 ## Homelab coupling
