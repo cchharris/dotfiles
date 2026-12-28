@@ -1,0 +1,9 @@
+@echo off
+rem Turns on the pre-push guard (scripts/git-hooks/pre-push) for this checkout, the
+rem chezmoi source directory. It refuses pushes that add anything from
+rem %USERPROFILE%\.config\git\private-terms, a list kept on each machine and in no repo.
+rem pre-push hash: {{ include "scripts/git-hooks/pre-push" | sha256sum }}
+git -C "{{ .chezmoi.sourceDir }}" config core.hooksPath "{{ .chezmoi.sourceDir }}/scripts/git-hooks"
+if not exist "%USERPROFILE%\.config\git\private-terms" (
+  echo Warning: %USERPROFILE%\.config\git\private-terms is missing, so pushes from {{ .chezmoi.sourceDir }} are refused.
+)
