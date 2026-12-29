@@ -27,6 +27,9 @@ in {
     # Common desktop applications
     programs.firefox.enable = true;
 
+    # Email. Accounts are added inside the app, never here: this repo is public.
+    programs.thunderbird.enable = true;
+
     # Force Microsoft Edge to use dark theme via managed policy
     environment.etc."opt/edge/policies/managed/dark-theme.json".text = builtins.toJSON {
       ForceDarkModeEnabled = true;
