@@ -112,6 +112,8 @@ in {
 
       gimp
       vlc
+      obs-studio  # records or streams the screen; COSMIC only takes screenshots
+      wl-clipboard  # wl-copy and wl-paste
 
       # GStreamer codec plugins (H.264, H.265, AV1, VP8/9, MP3, etc.)
       gst_all_1.gst-plugins-good

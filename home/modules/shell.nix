@@ -112,6 +112,9 @@ in {
       ripgrep      # Better grep
       jq           # JSON on the command line
       yq-go        # The same for YAML (yq)
+      file         # Tells what kind of file something is
+      unzip        # .zip archives
+      p7zip        # .7z and most other archives (7z)
       htop         # Process viewer
       tree         # Directory tree
       dust         # Better du
