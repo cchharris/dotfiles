@@ -111,6 +111,7 @@ in {
       bubblewrap  # bwrap: run a command in a sandbox (own view of files, network and processes)
 
       gimp
+      vlc
 
       # GStreamer codec plugins (H.264, H.265, AV1, VP8/9, MP3, etc.)
       gst_all_1.gst-plugins-good
