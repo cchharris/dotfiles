@@ -111,6 +111,7 @@ in {
       bubblewrap  # bwrap: run a command in a sandbox (own view of files, network and processes)
 
       gimp
+      blockbench  # 3D models for Minecraft blocks and items
       vlc
       obs-studio  # records or streams the screen; COSMIC only takes screenshots
       wl-clipboard  # wl-copy and wl-paste
