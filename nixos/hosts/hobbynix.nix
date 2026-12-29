@@ -98,12 +98,10 @@
   '';
   environment.systemPackages = with pkgs; [ expressvpn ];
 
-  # Seagate 2TB data drive (NTFS, always-on)
-  fileSystems."/mnt/data" = {
-    device = "/dev/disk/by-uuid/981fb539-0e6c-4f44-a5f2-89b7358a8853";
-    fsType = "btrfs";
-    options = [ "compress=zstd" "nofail" "x-systemd.automount" ];
-  };
+  # /mnt/data is the @data subvolume now (hardware/hobbynix.nix)
+
+  # Memtest86+ in the boot menu, for testing RAM sticks
+  boot.loader.systemd-boot.memtest86.enable = true;
 
   # System state version
   system.stateVersion = "25.11";
