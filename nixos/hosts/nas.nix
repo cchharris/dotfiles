@@ -79,6 +79,12 @@ in
 {
   networking.hostName = "nas";
 
+  # Memtest86+ in the boot menu. The RAM is non-ECC, so a bad DIMM shows up only
+  # as odd crashes and corrupt files. To start it without catching the menu:
+  #   sudo systemctl reboot --boot-loader-entry=memtest86.conf
+  # Watch it on the IPMI console (192.168.1.21); the NAS is offline meanwhile.
+  boot.loader.systemd-boot.memtest86.enable = true;
+
   # LAN bridge: the NAS's own address moves onto br0 so the Talos CI VM
   # (talos-vm.nix) can sit on the LAN beside it with its own address. Still
   # DHCP: br0 carries the uplink's MAC, so the router's reservation keeps
