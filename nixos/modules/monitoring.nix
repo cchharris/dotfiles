@@ -23,7 +23,7 @@ in {
 
     scrapeFrom = lib.mkOption {
       type = lib.types.listOf lib.types.str;
-      default = [ "192.168.1.31" "192.168.1.32" "192.168.1.34" ];
+      default = [ "192.168.1.31" "192.168.1.32" "192.168.1.33" "192.168.1.34" ];
       description = "LAN addresses allowed to reach the exporter ports (the cluster nodes running Prometheus scrapes).";
     };
   };

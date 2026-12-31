@@ -25,7 +25,7 @@ that hard-codes an address.
 |---|---|---|
 | Local CA for `*.home` HTTPS | `cluster/infrastructure-config/local-ca.yaml` (cert-manager creates it and holds the key) | `nixos/certs/homelab-ca.crt`, trusted by `nixos/modules/defaults.nix`, `darwin/modules/defaults.nix`, and `.chezmoiscripts/windows/run_onchange_trust-homelab-ca.cmd.tmpl` |
 | NAS monitoring (`.20`, ports 9100/9134/9633 + Scrutiny 8081) | `cluster/monitoring-integrations/nas.yaml`, `cluster/monitoring/zfs-dashboard.yaml` | `nixos/modules/monitoring.nix` (exporters, firewall allowlist) |
-| Cluster node IPs (`.31 .32 .34`) | `bootstrap/talos/talconfig.yaml` | `monitoring.nix` default `allowedFrom` |
+| Cluster node IPs (`.31 .32 .33 .34`) | `bootstrap/talos/talconfig.yaml` | `monitoring.nix` default `allowedFrom` |
 | NAS services behind ingress (`scrutiny.home`, `nas-bmc.home`) | `cluster/apps/nas-services/nas-services.yaml` | `nixos/hosts/nas.nix`, `monitoring.nix` |
 | LanCache game downloads | `cluster/apps/pihole/common-values.yaml`, `game-cache-values.yaml` (DNS overrides to `.20`) | `nixos/modules/lancache.nix` (on the NAS) |
 | NFS for cluster storage (`/tank/k8s`) | Not used yet: PVCs are still on `local-path`. An NFS provisioner is future work | `nixos/modules/nfs.nix` (off on the NAS until a provisioner exists; export to node IPs only) |
